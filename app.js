@@ -485,7 +485,7 @@ function cumulative(){
       oldDay.querySelectorAll("audio").forEach(a => a.pause());
       window.MemoryDay?.unmount?.(oldDay);
     }
-    document.title = labels[page] + " · 循波拾句";
+    document.title = labels[page] + " · 诚实的身体";
     syncNavigation();
     const dateScope = page === "day" || page === "life";
     const options = dateScope
@@ -691,7 +691,7 @@ function cumulative(){
     ctx.fillRect(0, 0, 1024, 72);
     ctx.fillStyle = "#ffffff";
     ctx.font = '600 23px "Microsoft YaHei", sans-serif';
-    ctx.fillText("循波拾句  /  原句摘录卡", 48, 45);
+    ctx.fillText("诚实的身体  /  原句摘录卡", 48, 45);
     ctx.fillText(data.synthetic ? "合成示例" : "本机真实记录", 793, 45);
     ctx.fillStyle = "#3e6557";
     ctx.font = '21px "Microsoft YaHei", sans-serif';

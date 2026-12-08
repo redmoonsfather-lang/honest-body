@@ -1,10 +1,12 @@
-# 循波拾句
+# 诚实的身体
 
-下午的评审里，有哪句话值得再听一遍？循波拾句把录音和同期身体读数对齐。点压力曲线上的一个编号，就从对应原话的句首开始播放。
+点一下压力曲线，听听那一刻说了什么
+
+「诚实的身体」把一天的录音、转写和同期身体读数放在同一条时间线上。打开示例录音，摘要、三个高点和对应的三句原话都在一屏里。点曲线上的编号，从那句原话开始回听。
 
 <img src="docs/media/peak-replay.gif" alt="从日内回看打开录音，点两个压力高点，回听对应的完整原话" width="280"> <img src="docs/media/mobile-summary.png" alt="同一屏上的摘要、三个不同的压力高点和三句原话" width="280">
 
-[下载离线演示](docs/index.html?raw=1) · [日内回看](docs/media/mobile-day.png) · [桌面版截图](docs/media/desktop-day.png) · [回听与导入](docs/回听与导入.md)
+[下载离线演示](https://github.com/redmoonsfather-lang/honest-body/releases/latest/download/honest-body.html) · [下载完整发布包](https://github.com/redmoonsfather-lang/honest-body/releases/latest/download/honest-body.zip) · [日内回看](docs/media/mobile-day.png) · [桌面版截图](docs/media/desktop-day.png) · [回听与导入](docs/回听与导入.md)
 
 下载仓库 ZIP，解压后在浏览器打开 `docs/index.html`。公开演示中的语音、转写、生活事件和健康读数全部采用合成样例，运行这段演示无需联网。
 
@@ -42,6 +44,6 @@ node --test tests/*.test.cjs
 
 ## 项目与署名
 
-阿伦提出了从身体波动回听原话的使用场景，并确定手机上同屏呈现摘要、多个高点及对应原句的交互要求。项目使用自拟名称「循波拾句」。界面、代码及测试由 AI 协助实现。演示台词为本项目编写，展示图片和动图来自本版演示的实际操作。
+阿伦提出了从身体波动回听原话的使用场景，并确定手机上同屏呈现摘要、多个高点及对应原句的交互要求。项目使用自拟名称「诚实的身体」。界面、代码及测试由 AI 协助实现。演示台词为本项目编写，展示图片和动图来自本版演示的实际操作。
 
 公开包使用的图标、合成语音工具、早期模块的开发来源及许可状态见[来源与许可说明](SOURCES.md)。欢迎在 Issues 留下试用反馈，尤其是哪个高点值得回听、哪句话被漏过了。

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#f7f7f2" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#191c19" media="(prefers-color-scheme: dark)"><title>循波拾句 · 日内回看</title><style>:root {
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#f7f7f2" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#191c19" media="(prefers-color-scheme: dark)"><title>诚实的身体 · 日内回看</title><style>:root {
   --ink: #142c29;
   --soft: #526861;
   --muted: #667771;
@@ -1242,10 +1242,11 @@ body.studio {
   background: #eff0e8;
 }
 .studio-brand {
-  display: inline-flex;
+  display: grid;
+  grid-template-columns: auto 1fr;
   align-items: center;
   align-self: flex-start;
-  gap: 10px;
+  gap: 6px 10px;
   margin-left: 7px;
   color: var(--ink);
   font-size: clamp(16px, 1.32vw, 20px);
@@ -1253,6 +1254,15 @@ body.studio {
   letter-spacing: -.055em;
   text-decoration: none;
   white-space: nowrap;
+}
+.studio-tagline {
+  grid-column: 1 / -1;
+  color: var(--soft);
+  font-size: .75rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.45;
+  white-space: normal;
 }
 .studio-mark { width: 31px; height: 31px; color: #20291f; flex: none; }
 .studio-rail #nav.studio-nav {
@@ -1667,7 +1677,9 @@ body:has(.studio-sheet[open]) { overflow: hidden; }
     border-bottom: 1px solid var(--edge);
     background: var(--paper);
   }
-  .studio-brand { min-height: 44px; font-size: 1rem; gap: 7px; }
+  .studio-brand { min-height: 44px; font-size: 1rem; gap: 1px 7px; align-content: center; }
+  .studio-brand .studio-mark { grid-row: 1 / 3; }
+  .studio-tagline { grid-column: 2; font-size: .6875rem; line-height: 1.3; }
   .studio-mark { width: 24px; height: 24px; color: #223440; }
   .studio-source { color: var(--soft); font-size: .6875rem; font-weight: 570; }
   .studio-source::before { border-color: var(--soft); }
@@ -1750,6 +1762,12 @@ body:has(.studio-sheet[open]) { overflow: hidden; }
   }
   .studio-mark { color: #384957; }
   .studio-sheet, .studio #modal { background: var(--panel); color: var(--ink); }
+}
+
+@media (max-width: 359px) {
+  .studio-brand { grid-template-columns: 20px 1fr; column-gap: 6px; }
+  .studio-brand .studio-mark { grid-row: 1; width: 20px; height: 20px; }
+  .studio-tagline { grid-column: 1 / -1; }
 }
 </style><style>.score-panel.score-photo {background:#202831;color:#eef2f4}
 .score-photo .score-label h3,.score-photo .brief-axis {color:#e3e8ec}
@@ -2015,9 +2033,10 @@ body:has(.studio-sheet[open]) { overflow: hidden; }
 <body class="studio">
 <a class="studio-skip" href="#mainContent">跳到主要内容</a>
 <header class="studio-rail">
-  <a class="studio-brand" href="#life" aria-label="循波拾句首页">
+  <a class="studio-brand" href="#life" aria-label="诚实的身体首页">
     <svg class="studio-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M6.5 16v1m3.8-6v10m3.8-14v18m3.8-14v10m3.8-12v14m3.8-9v4" stroke="#f6f7ed" stroke-width="1.9" stroke-linecap="round"/></svg>
-    <span>循波拾句</span>
+    <span>诚实的身体</span>
+    <small class="studio-tagline">点一下压力曲线，听听那一刻说了什么</small>
   </a>
   <nav id="nav" class="studio-nav" aria-label="主导航"></nav>
   <div class="studio-provenance"><span id="sourceChip" class="studio-source"></span><small>上海时间 · UTC+8</small></div>
@@ -5336,7 +5355,7 @@ function cumulative(){
       oldDay.querySelectorAll("audio").forEach(a => a.pause());
       window.MemoryDay?.unmount?.(oldDay);
     }
-    document.title = labels[page] + " · 循波拾句";
+    document.title = labels[page] + " · 诚实的身体";
     syncNavigation();
     const dateScope = page === "day" || page === "life";
     const options = dateScope
@@ -5542,7 +5561,7 @@ function cumulative(){
     ctx.fillRect(0, 0, 1024, 72);
     ctx.fillStyle = "#ffffff";
     ctx.font = '600 23px "Microsoft YaHei", sans-serif';
-    ctx.fillText("循波拾句  /  原句摘录卡", 48, 45);
+    ctx.fillText("诚实的身体  /  原句摘录卡", 48, 45);
     ctx.fillText(data.synthetic ? "合成示例" : "本机真实记录", 793, 45);
     ctx.fillStyle = "#3e6557";
     ctx.font = '21px "Microsoft YaHei", sans-serif';
