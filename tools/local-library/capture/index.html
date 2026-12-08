@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>同步采集 · 本机录音库</title><link rel="stylesheet" href="/capture/capture.css">
+</head><body>
+<header><div class="frame top"><a href="/" class="brand">本机录音库</a><a href="/" class="back">返回录音库 ↗</a></div></header>
+<main class="frame">
+  <h1>同步采集</h1><p class="intro">在本机录音，同时记录手环发来的心率。结束后可以按时间回听。</p>
+  <section class="card">
+    <label for="title">录音名称</label><input id="title" maxlength="120" placeholder="例如：散步时的想法">
+    <label class="sourcelabel" for="audioSource">音源</label>
+    <select id="audioSource"><option value="microphone">电脑麦克风</option><option value="korvo">Korvo 板载双麦（约 10 秒）</option></select>
+    <div id="boardPanel" hidden><div class="device"><div><h2>Korvo-2 开发板</h2><p id="boardState">尚未连接</p></div><button id="boardConnect" type="button">选择开发板</button></div>
+      <p class="help" id="boardHelp">选择已运行录音固件的开发板串口。开始后会自动录制、读回双声道原声并校验。传输期间请保持连接。</p></div>
+    <div class="device"><div><h2>蓝牙心率 <small>可选</small></h2><p id="sensor">尚未连接</p></div><button id="pair" type="button">连接心率设备</button></div>
+    <p class="help">PineTime 请在表上打开 Heart Rate，按 Start，再用电脑 Chrome 或 Edge 连接。录音与通知接收时间共用电脑时钟。</p>
+  </section>
+  <section class="card monitor">
+    <div class="values"><div><span>录音时间</span><strong id="elapsed">00:00</strong></div><div><span>当前心率</span><strong id="hr">—</strong><small> 次/分</small></div><div><span>心率样本</span><strong id="count">0</strong></div></div>
+    <div class="controls"><button id="go" class="primary" type="button" disabled>开始录音</button><button id="stop" type="button" hidden>结束并保存</button><button id="boardRetry" type="button" hidden>重新读取板上录音</button></div>
+    <p id="status" role="status" aria-live="polite">正在检查采集环境…</p>
+  </section>
+  <section id="result" class="card" hidden><h2>本次采集</h2><p id="saved"></p><audio id="listen" controls preload="metadata"></audio>
+    <div class="links"><button type="button" id="retry" hidden>重试保存</button><a id="downAudio" download>下载原声</a><a id="downHR" download hidden>下载心率 CSV</a><a id="downMeta" download>下载时间信息</a><a id="open" href="/?space=personal" hidden>打开我的记录 ↗</a><button type="button" id="discard" hidden>清除待存草稿</button></div>
+  </section>
+</main><script src="/capture/korvo.js"></script><script src="/capture/hrs.js"></script><script src="/capture/capture.js"></script></body></html>

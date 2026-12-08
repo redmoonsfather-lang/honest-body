@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light"><title>本机录音库</title>
+  <script>if(location.protocol!=='file:'){const base=document.createElement('base');base.href='/app/';document.head.append(base)}</script>
+  <link rel="stylesheet" href="style.css">
+  <script src="../demo/library.js" defer></script><script src="cues.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<header class="top"><div class="shell topinner">
+  <a class="brand" href="index.html" aria-label="本机录音库首页"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>本机录音库</a>
+  <nav class="spaces" aria-label="资料空间"><button data-space="demo" aria-pressed="true">演示</button><button data-space="personal" aria-pressed="false">我的记录</button></nav>
+  <div class="tools"><a id="capture" href="/capture">实时采集</a><button class="primary" id="import">＋ 导入</button></div>
+</div></header>
+<main class="shell">
+  <div id="banner" role="status" hidden></div>
+  <div class="heading"><div><p class="eyebrow" id="spaceLabel">演示数据</p><h1 id="headline">时间线</h1></div>
+    <label class="search"><span aria-hidden="true">⌕</span><input id="query" type="search" placeholder="搜索话题或原话" autocomplete="off" aria-label="搜索全部日期的话题或原话"></label>
+  </div>
+  <section class="overview card" aria-label="当天语音与身体记录">
+    <div class="overviewhead"><div class="datectrl"><button id="prev" title="上一个有记录的日期" aria-label="前一个日期">‹</button><select id="date" aria-label="查看日期"></select><button id="next" title="下一个有记录的日期" aria-label="后一个日期">›</button></div><div class="viewopts"><button id="zoom" class="action" aria-pressed="true">当前片段</button><span class="zone">上海时间 UTC+8</span></div></div>
+    <div id="chartbox"><canvas id="chart" role="img" aria-label="当天的语音、活动和心率记录；也可在下方列表逐项选择"></canvas><div id="charttip" hidden></div></div>
+    <div class="legend"><span><i class="dot voice"></i>语音</span><span><i class="dot activity"></i>活动 / 身体区间</span><span><i class="dot heart"></i>心率采样</span><small id="chartnote"></small></div>
+  </section>
+  <div class="columns"><section class="listcard card"><div class="listhead"><h2 id="listtitle">当日记录</h2><div class="tabs"><button id="voicesTab" aria-pressed="true">语音</button><button id="healthTab" aria-pressed="false">身体</button></div></div><div id="list" class="list"></div></section>
+  <section id="detail" class="detail card" aria-label="记录详情"></section></div>
+  <div class="foot"><p id="coverage" class="coverage"></p><button id="openStats" class="action">找回记录</button></div>
+</main>
+<dialog id="dialog"><form method="dialog" class="dialogtop"><h2>导入到我的记录</h2><button class="icon" aria-label="关闭导入">×</button></form>
+  <p class="helper">文件仅在这台电脑上处理。</p>
+  <div class="tabs importtabs"><button type="button" id="audioType" aria-pressed="true">语音录音</button><button type="button" id="healthType" aria-pressed="false">身体记录</button></div>
+  <form id="importform"><div id="audioFields">
+    <label>音频文件<input type="file" id="audioFile" accept="audio/*,.m4a,.mp3,.wav,.ogg,.flac,.webm,.aac,.mp4"></label>
+    <label>录音开始时间（上海时间）<input type="datetime-local" id="audioStart" step="1"></label>
+    <label>录音标题（可选）<input type="text" id="audioTitle" maxlength="180" placeholder="例如：散步时的想法"></label>
+    <label>字幕（可选）<input type="file" id="audioSubs" accept=".srt,.vtt"></label>
+  </div><div id="healthFields" hidden>
+    <label>WHOOP 导出包或带时间的 CSV<input type="file" id="healthFile" accept=".zip,.csv"></label>
+    <label>源文件缺少时区时<select id="tz"><option value="">跳过无法确定时间的行</option><option value="+08:00">按上海时间 UTC+8 解释</option><option value="UTC">按 UTC 解释</option></select></label>
+  </div><p class="feedback" id="formFeedback" role="status"></p><button type="submit" class="primary wide" id="submitImport">导入文件</button></form>
+</dialog>
+<dialog id="statsDialog"><form method="dialog" class="dialogtop"><h2 id="statsTitle">找回记录</h2><button aria-label="关闭记录" class="icon">×</button></form>
+  <p class="helper">仅统计主动确认的找回次数，按本机日期和入口汇总。</p><div id="statsRows"></div><button id="downloadStats" class="action">导出统计 CSV</button>
+</dialog>
+<noscript>请启用 JavaScript 以查看和回听时间线。</noscript>
+</body></html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#f7f7f2" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#191c19" media="(prefers-color-scheme: dark)"><title>循波拾句 · 日内回看</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="stress.css"><link rel="stylesheet" href="day.css"><link rel="stylesheet" href="brief-view.css"><link rel="stylesheet" href="studio-shell.css"><link rel="stylesheet" href="evidence.css"><link rel="stylesheet" href="life.css"></head>
+<body class="studio">
+<a class="studio-skip" href="#mainContent">跳到主要内容</a>
+<header class="studio-rail">
+  <a class="studio-brand" href="#life" aria-label="循波拾句首页">
+    <svg class="studio-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M6.5 16v1m3.8-6v10m3.8-14v18m3.8-14v10m3.8-12v14m3.8-9v4" stroke="#f6f7ed" stroke-width="1.9" stroke-linecap="round"/></svg>
+    <span>循波拾句</span>
+  </a>
+  <nav id="nav" class="studio-nav" aria-label="主导航"></nav>
+  <div class="studio-provenance"><span id="sourceChip" class="studio-source"></span><small>上海时间 · UTC+8</small></div>
+</header>
+<main id="mainContent" class="shell studio-shell" tabindex="-1">
+  <header class="studio-heading">
+    <div class="studio-heading-copy"><div class="studio-meta"><span id="viewTag"></span><span id="dateTag"></span></div><h1 id="heading" tabindex="-1"></h1><p id="subtitle"></p></div>
+    <div class="studio-switcher"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14m-3-3 3 3-3 3M20 16H6m3-3-3 3 3 3"/></svg><label for="dataset">切换录音</label><select id="dataset"></select></div>
+  </header>
+  <div id="view"></div>
+</main>
+<dialog id="librarySheet" class="studio-sheet" aria-labelledby="libraryTitle">
+  <div class="studio-sheet-grip" aria-hidden="true"></div>
+  <div class="studio-sheet-head"><h2 id="libraryTitle">资料库</h2><button type="button" class="studio-sheet-close" data-library-close aria-label="关闭资料库">×</button></div>
+  <div id="libraryLinks" class="studio-library-links"></div>
+  <button type="button" id="example" class="studio-example">日程助理示例 <span aria-hidden="true">↗</span></button>
+</dialog>
+<dialog id="modal"><div class="dialog-head"><h2 id="dlgTitle"></h2><button type="button" class="icon" data-close aria-label="关闭">×</button></div><div id="dlgBody"></div></dialog>
+<div id="notice" role="status" aria-live="polite"></div><audio id="player" preload="none"></audio>
+<script src="lib/engine.js"></script><script src="lib/import.js"></script><script src="lib/stress.js"></script><script src="lib/sample.js"></script><script src="lib/sample-day.js"></script>
+<script src="lib/briefing.js"></script><script src="pressure-view.js"></script><script src="brief-view.js"></script><script src="day-view.js"></script><script src="lib/life-sample.js"></script><script src="life-view.js"></script><script src="lib/day-bundle.js"></script>
+<!-- LOCAL_DATA -->
+<script src="app.js"></script></body></html>

@@ -1,0 +1,4 @@
+timestamp,heart_rate,time_source
+2026-12-01T14:00:01.740+08:00,71,ble_notification_receipt
+2026-12-01T14:00:04.842+08:00,73,ble_notification_receipt
+2026-12-01T14:00:13.765+08:00,76,ble_notification_receipt

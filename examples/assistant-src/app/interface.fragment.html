@@ -1,0 +1,57 @@
+<div id="nb-companion" lang="zh-CN">
+  <header class="nb-bar">
+    <div class="nb-logo" aria-label="日程助理示例"><span class="nb-brand-symbol" aria-hidden="true"><b></b><b></b><b></b><b></b></span><strong>日程助理示例</strong></div>
+    <nav class="nb-nav" aria-label="主导航">
+      <button type="button" data-nav="assistant" aria-current="page"><i data-lucide="sparkles"></i>今日助理</button>
+      <button type="button" data-nav="schedule"><i data-lucide="calendar-days"></i>日程安排</button>
+      <button type="button" data-nav="life"><i data-lucide="layers"></i>生活记录</button>
+    </nav>
+    <span class="nb-demo"><b></b>模拟数据</span>
+  </header>
+  <main class="nb-main">
+    <section data-page="assistant" aria-label="今日助理">
+      <div class="nb-intro"><div><p class="nb-date">12 月 05 日<span> / </span>星期六</p><h1>当天日程<span class="nb-title-dot">.</span></h1></div><span class="nb-now"><i data-lucide="clock-3"></i>13:40</span></div>
+      <section class="nb-panel nb-stress-panel" id="nb-stress" aria-labelledby="nb-stress-title">
+        <div class="nb-section-head"><div><span class="nb-source nb-wearable">穿戴记录 · 模拟</span><h2 id="nb-stress-title">高压力时，发生了什么？</h2></div>
+          <div class="nb-stress-total"><strong id="nb-stress-total"></strong><small>高压力时长</small></div></div>
+        <p class="nb-quiet">生理压力分数 · 0–3 分 <span class="nb-stress-key">高压力 ≥ 2.0</span></p>
+        <div id="nb-stress-plot"></div>
+        <div class="nb-stress-guide"><span>点选峰值或下方时段，查看同期记录</span><span>11:30–11:45 缺测</span></div>
+        <div id="nb-stress-picks" aria-label="选择高压力时段"></div>
+        <div id="nb-stress-detail" aria-live="polite"></div>
+      </section>
+      <section class="nb-hero">
+        <div class="nb-art" aria-hidden="true"></div>
+        <div class="nb-hero-copy">
+          <div class="nb-hero-label"><i data-lucide="sparkles"></i>助理建议</div>
+          <h2 id="nb-recommend-title">给访谈之后，<br>留一点整理的时间。</h2>
+          <p id="nb-recommend-body">早上散步时，你提到想趁记得写下要点。今天的客户访谈 15:00 结束，之后半小时正好空着。</p>
+          <div class="nb-hero-actions"><button type="button" id="suggest-add">留出 30 分钟 <span aria-hidden="true">↗</span></button><button type="button" id="suggest-evidence">查看依据 <span aria-hidden="true">›</span></button></div>
+        </div>
+      </section>
+      <div class="nb-grid">
+        <section class="nb-panel"><div class="nb-section-head"><h2>今日日程</h2><button type="button" class="nb-link" data-goto="schedule">全天 <span aria-hidden="true">↗</span></button></div><div id="nb-agenda-mini"></div></section>
+        <section class="nb-panel"><div class="nb-section-head"><h2>身体记录</h2><button type="button" id="nb-open-health" class="nb-source nb-wearable" aria-label="查看 穿戴记录 恢复记录">穿戴记录 ↗</button></div>
+          <div class="nb-recovery"><div class="nb-ring" role="img" aria-label="模拟日恢复指数百分之七十八"><span>78<small>%</small></span></div>
+          <div><h3>今日恢复指数</h3><p>基于昨夜睡眠周期</p></div></div>
+          <div class="nb-metrics"><div><small>睡眠时长</small><strong>7<em>h</em> 24<em>m</em></strong></div><div><small>夜间 HRV</small><strong>54 <em>ms</em></strong></div><div><small>静息心率</small><strong>56 <em>bpm</em></strong></div></div>
+        </section>
+      </div>
+      <div class="nb-section-head nb-memory-head"><h2>生活片段</h2><button type="button" class="nb-link" data-goto="life">全部记录 <span aria-hidden="true">↗</span></button></div>
+      <div class="nb-memory-grid" id="nb-memory-mini"></div>
+    </section>
+    <section data-page="schedule" hidden aria-label="日程安排">
+      <div class="nb-intro"><div><p class="nb-date">2026 年 12 月</p><h1>日程安排<span class="nb-title-dot">.</span></h1></div><button type="button" class="nb-primary" id="nb-new-event"><span aria-hidden="true">＋</span> 新增日程</button></div>
+      <div class="nb-daybar" id="nb-days" aria-label="选择日期"></div>
+      <section class="nb-panel nb-agenda-panel"><div class="nb-section-head"><h2 id="nb-day-title"></h2><span class="nb-quiet" id="nb-event-count"></span></div><div id="nb-agenda-full"></div></section>
+    </section>
+    <section data-page="life" hidden aria-label="生活记录">
+      <div class="nb-intro"><div><p class="nb-date">12 月 05 日<span> / </span>星期六</p><h1>生活记录<span class="nb-title-dot">.</span></h1></div><button type="button" class="nb-primary" id="nb-new-note"><span aria-hidden="true">＋</span> 记一笔</button></div>
+      <div class="nb-filters" aria-label="按来源筛选"><button type="button" data-filter="all">全部</button><button type="button" data-filter="recorder">录音导入</button><button type="button" data-filter="band">随身语音</button><button type="button" data-filter="wearable">穿戴记录</button><button type="button" data-filter="self">我的记录</button></div>
+      <section class="nb-panel nb-journal"><div class="nb-section-head"><h2>今日时间线</h2><span class="nb-quiet" id="nb-life-count"></span></div><div id="nb-timeline"></div></section>
+    </section>
+    <aside class="nb-sheet" id="nb-sheet" aria-label="详情" hidden><header><h2 id="nb-sheet-title"></h2><button type="button" class="nb-close" aria-label="关闭详情">×</button></header><div id="nb-sheet-content"></div></aside>
+    <p id="nb-status" role="status" aria-live="polite"></p>
+  </main>
+  <audio id="nb-audio" preload="none"></audio>
+</div>

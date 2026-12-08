@@ -1,0 +1,23 @@
+[
+  {
+    "receiptOffsetMs": 490,
+    "payload": [
+      0,
+      71
+    ]
+  },
+  {
+    "receiptOffsetMs": 3592,
+    "payload": [
+      0,
+      73
+    ]
+  },
+  {
+    "receiptOffsetMs": 12515,
+    "payload": [
+      0,
+      76
+    ]
+  }
+]

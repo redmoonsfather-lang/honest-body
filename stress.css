@@ -1,0 +1,58 @@
+.pv-shell{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(260px,.85fr);align-items:start;gap:18px}
+.pv-shell .paper,.pv-empty{min-width:0}
+.pv-header,.pv-chart-title,.pv-buttons,.pv-selected,.pv-threshold-ui{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pv-header{justify-content:space-between}
+.pv-header h2,.pv-detail h3,.pv-selected strong{margin:0}
+.pv-source,.pv-note,.pv-live,.pv-import p,.pv-rules p,.pv-context small{color:var(--soft,#526861);font-size:.84rem;line-height:1.65;overflow-wrap:anywhere}
+.pv-source{margin:4px 0}
+.pv-count{color:#7f4826;background:#fcf0e2;border-radius:20px;padding:4px 11px;font-size:.78rem}
+.pv-chart{margin:18px 0 10px;background:#f7f8f2;border:1px solid var(--edge,#d7ddd3);border-radius:9px;padding:12px 12px 0}
+.pv-chart-title{font-size:.86rem;gap:8px}
+.pv-chart-title span,.pv-chart-title .tiny{font-size:.79rem;color:var(--soft,#526861)}
+.pv-chart-title .tiny{margin-left:auto;text-decoration:underline}
+.pv-chart svg{width:100%;height:auto;display:block;overflow:visible;margin-top:6px}
+.pv-grid{stroke:#dce3d8;stroke-width:1}
+.pv-axis{font:12px system-ui,sans-serif;fill:#4e6258}
+.pv-trace{fill:none;stroke:#865031;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.2}
+.pv-dot{fill:#936244}
+.pv-threshold{stroke:#a58d78;stroke-dasharray:4 4;opacity:.7}
+.pv-mark{cursor:pointer;outline:none}
+.pv-target{fill:transparent}
+.pv-peak{fill:#fff9f2;stroke:#995032;stroke-width:2}
+.pv-reading{fill:#254f53;stroke:white;stroke-width:2}
+.pv-range{fill:#b6ccbc;stroke:#739b85;stroke-width:1}
+.pv-cap{stroke:#4c7660;stroke-width:1.4}
+.pv-active .pv-peak,.pv-mark:focus-visible .pv-peak{fill:#9e4b2b;stroke:#4b2d20;stroke-width:2.5}
+.pv-active .pv-range,.pv-mark:focus-visible .pv-range{fill:#7fa38b;stroke:#2c5a48;stroke-width:2}
+.pv-active .pv-reading,.pv-mark:focus-visible .pv-reading{stroke:#a24c31;stroke-width:3.5}
+.pv-note{margin:9px 0}
+.pv-threshold-ui{padding:8px 0 12px;font-size:.83rem;color:var(--soft,#526861)}
+.pv-threshold-ui strong{font-variant-numeric:tabular-nums;color:var(--ink,#19362c)}
+.pv-threshold-ui input{width:140px;max-width:100%;accent-color:#875339}
+.pv-list{margin:10px 0 16px}
+.pv-row{display:flex;align-items:center;justify-content:space-between;text-align:left;width:100%;padding:9px 12px;border-bottom:1px solid #dde3d7;gap:12px;border-radius:0}
+.pv-row span{display:flex;gap:12px;flex-wrap:wrap;align-items:baseline}
+.pv-row time,.pv-selected time{font-variant-numeric:tabular-nums;font-size:.87rem}
+.pv-row small,.pv-select{color:var(--soft,#526861);font-size:.78rem}
+.pv-row b{font-size:.9rem;white-space:nowrap}
+.pv-row.is-current{background:#edf2e8;box-shadow:inset 3px 0 #46755c}
+.pv-row:hover{background:#f3f5eb}
+.pv-selected{align-items:baseline;gap:8px}
+.pv-selected>span{color:#784923;font-size:.8rem}
+.pv-selected strong{font-size:1.65rem;color:#643b27;line-height:1.3}
+.pv-selected time{flex-basis:100%;color:var(--soft,#526861)}
+.pv-offset{font-size:.86rem;background:#f1f4eb;color:#345440;padding:6px 9px;border-radius:5px}
+.pv-detail{scroll-margin-top:18px}
+.pv-detail h3{font-size:.97rem;margin-top:15px}
+.pv-detail blockquote{font-size:1.02rem;font-weight:550;margin:10px 0 6px;border-left:3px solid #789d79;padding-left:12px;overflow-wrap:anywhere}
+.pv-context,.pv-rules,.pv-import{font-size:.84rem;margin:13px 0}
+.pv-context summary,.pv-rules summary,.pv-import summary{cursor:pointer;color:var(--green,#146654);font-weight:600}
+.pv-context p{margin:8px 0;font-size:.84rem}
+.pv-noquote{color:var(--soft,#526861);font-size:.9rem}
+.pv-buttons{margin-top:14px;gap:7px}
+.pv-buttons .p-playing{outline:2px solid #bd764e;outline-offset:2px}
+.pv-select{display:grid;gap:5px;margin-top:9px}
+.pv-select select{min-width:0;width:100%;font-size:.86rem}
+.pv-import input{max-width:100%;font-size:.8rem}
+.pv-live{min-height:1em;margin-top:6px}
+@media(max-width:780px){.pv-shell{grid-template-columns:1fr}.pv-shell .pv-side{grid-row:2}.pv-chart{padding:8px 4px 0}.pv-chart-title{padding:0 4px}.pv-axis{font-size:16px}.pv-row{min-height:43px}}

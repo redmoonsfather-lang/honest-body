@@ -1,0 +1,27 @@
+#nb-companion .nb-stress-plot {
+  --nb-stress-base: color-mix(in srgb, var(--nb-teal) 48%, var(--nb-dim));
+  --nb-stress-amber: light-dark(#a9680a, #f1bb64);
+  display: grid;
+  grid-template-columns: 24px minmax(0,1fr);
+  gap: 9px;
+  container-type: inline-size;
+  min-width: 0;
+}
+#nb-companion .nb-stress-plot > svg { display:block; width:100%; height:170px; }
+#nb-companion .nb-stress-plot text { font-family:inherit; font-size:11px; fill:var(--nb-dim); font-variant-numeric:tabular-nums; }
+#nb-companion .nb-stress-rule { stroke:var(--nb-line); stroke-width:1; }
+#nb-companion .nb-stress-line { fill:none; stroke:var(--nb-stress-base); stroke-width:2; stroke-linejoin:round; stroke-linecap:round; vector-effect:non-scaling-stroke; }
+#nb-companion .nb-stress-fill { fill:var(--nb-stress-amber); fill-opacity:.15; }
+#nb-companion .nb-stress-high-line { stroke:var(--nb-stress-amber); stroke-width:2.6; }
+#nb-companion .nb-stress-high-dot { fill:var(--nb-stress-amber); }
+#nb-companion .nb-stress-base-dot { fill:var(--nb-stress-base); }
+#nb-companion .nb-stress-mark { cursor:pointer; outline:none; }
+#nb-companion .nb-stress-hit { fill:transparent; }
+#nb-companion .nb-stress-peak { fill:var(--nb-stress-amber); stroke:var(--nb-paper); stroke-width:1.5; }
+#nb-companion .nb-stress-ring { fill:none; stroke:var(--nb-stress-amber); stroke-width:1.5; opacity:0; }
+#nb-companion .nb-stress-mark:is([aria-pressed="true"],:hover,:focus-visible) .nb-stress-ring { opacity:1; }
+#nb-companion .nb-stress-mark:focus-visible .nb-stress-ring { stroke:var(--nb-blue); stroke-width:2.5; }
+#nb-companion .nb-stress-plot .nb-stress-readout { fill:var(--nb-ink); font-weight:600; paint-order:stroke; stroke:var(--nb-paper); stroke-width:3px; stroke-linejoin:round; }
+@container (max-width: 545px) {
+  #nb-companion .nb-stress-minor { display:none; }
+}

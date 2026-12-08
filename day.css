@@ -1,0 +1,12 @@
+.dv-shell {display:grid;gap:14px;min-width:0}
+.dv-heading,.dv-tabs,.dv-actions {display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.dv-heading {justify-content:space-between}
+.dv-heading h2,.dv-heading p,.dv-quote h3 {margin:0}
+.dv-heading select,.dv-form input {font:inherit;padding:8px 10px;border:1px solid var(--edge);border-radius:6px;background:var(--panel);color:var(--ink)}
+.dv-quote,.dv-group {padding:14px 0;border-top:1px solid var(--edge);overflow-wrap:anywhere}
+.dv-quote p,.dv-quote blockquote {margin:5px 0 10px}
+.dv-meta {font-size:.88rem;color:var(--soft)}
+.dv-form {display:grid;gap:.7rem;padding:14px;background:var(--paper);border-radius:8px}
+.dv-form label {display:grid;gap:4px}.dv-form input{max-width:100%;min-width:0}
+.dv-group summary {cursor:pointer;padding:3px 0}
+.dv-notice {margin:0;color:var(--green)}.dv-notice:empty{display:none}

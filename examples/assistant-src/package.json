@@ -1,0 +1,15 @@
+{
+  "name": "schedule-assistant-example",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node tests/layout.cjs && node tests/assistant.cjs && node tests/stress.cjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.64.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
