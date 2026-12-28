@@ -21,3 +21,8 @@
 `day-commute.mp3` 和 `day-walk.mp3` 是通勤和散步时的两段虚构口述，台词及时标取自 `lib/sample-day.js`。使用本机 Microsoft Huihui Desktop 朗读，每句按 16 kHz、16 位 PCM 音频的真实语音边界剪裁，再拼接并由 FFmpeg 编码为 48 kb/s MP3。
 
 `lib/life-sample.js` 从虚构的一日作息生成带固定随机种子的压力、心率、步数数据。公开版的波峰、低谷与读数可由程序复算。录音页的声波来自对应音轨，压力来自独立的合成压力序列。两者沿同一时钟对齐。
+## 双语在线回听 / Bilingual replay
+
+中文版沿用 briefing.wav 的七段台词。英文版为同一虚构场景重新编写英文对白，使用 OpenAI Sound 的两种合成声音分角色生成，在本机按原有时间窗剪辑、调整电平并合成。两个版本均为 46.26 秒。网页播放 24 kHz 单声道 MP3。波形分别从各自的音轨计算，压力样例来自同一份独立合成序列。
+
+The Chinese track uses the original synthetic meeting. The English adaptation uses two synthetic voices generated with OpenAI Sound, edited and level-matched to the same seven time windows. Each waveform is measured from its own final audio. Both versions share the synthetic stress trace from lib/briefing.js. No personal recording, transcript or wearable export is included.
