@@ -342,7 +342,7 @@
     if (!s) return "";
     if (!data.heart.length)
       return `<section class="paper"><p class="eyebrow">同期身体记录</p><h2>暂无逐时心率</h2><p class="hint">${data.kind === "board" ? "这两次双麦台架只采集声音。" : data.intervals.length ? "已有区间记录可用于状态筛选。区间汇总无法画出一句话前后的心率曲线。" : "可在导入时加入有时间戳的 BPM 采样。"}</p></section>`;
-    return `<section class="chartbox"><header><div><p class="overline">同期身体记录</p><h2>${clock(s.start).slice(0, 5)} 附近的心率</h2></div><button class="tiny" data-action="window">前后 ${chartMinutes} 分钟 ▾</button></header>${chart(s)}<div class="chart-legend"><span><i></i>心率采样 · BPM</span><span><i></i>所选片段中点</span>${result.rises.length?"<span>浅色带 · 持续升高时段</span>":""}</div></section>`;
+    return `<section class="chartbox"><header><div><p class="overline">同期身体记录</p><h2>${clock((s.start+s.end)/2).slice(0, 5)} 附近的心率</h2></div><button class="tiny" data-action="window">前后 ${chartMinutes} 分钟 ▾</button></header>${chart(s)}<div class="chart-legend"><span><i></i>心率采样 · BPM</span><span><i></i>所选片段中点</span>${result.rises.length?"<span>浅色带 · 持续升高时段</span>":""}</div></section>`;
   }
   function stateTags(id) {
     return (result.byId[id]?.stateKeys || [])

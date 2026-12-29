@@ -132,3 +132,12 @@ test("Acoustic check recognises the scheduled pattern, ignores silence and a sin
   assert.ok(Math.abs(detected.changeMs-50)<=10);
   assert.equal(detected.seconds,7);
 });
+
+test("Sample receipts beyond the decoded audio end remain available but are counted separately",()=>{
+  const d={...clean,duration:1201.08,heart:[{t:.914,bpm:70},{t:52.1,bpm:70},{t:1201.101,bpm:70}]};
+  const c=R.channels(d);
+  assert.deepEqual([c.total,c.samples.length,c.before,c.after],[3,2,0,1]);
+  const notes=R.note(d,c,E.analyze(d)).join(" ");
+  assert.match(notes,/录音结束后 1 个/);
+  assert.match(notes,/51\.186 秒/);
+});

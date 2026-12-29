@@ -5018,12 +5018,15 @@ for(const s of data.segments)if(s.audioUrl){if(!urls[s.audioUrl])throw Error('�
     const midnight = (Date.parse(date + "T00:00:00+08:00") - data.startMs) / 1000;
     const lo = Math.max(0, midnight), hi = Math.min(data.duration, midnight+86400);
     const inside = t => t >= lo && t < hi;
-    const samples = engine.normalizeHeart(data.heart).filter(p => inside(p.t));
+    const readings = engine.normalizeHeart(data.heart);
+    const samples = readings.filter(p => inside(p.t));
+    const before = readings.filter(p=>p.t<0).length;
+    const after = readings.filter(p=>p.t>=data.duration).length;
     const stress = pressure.analyze(data, {date});
     const scores = stress.points.length + stress.ranges.length;
     const captions = data.segments.filter(s => !s.untranscribed && s.text?.trim() && s.end > lo && s.start < hi);
     const largestGap = samples.reduce((max,p,i) => i ? Math.max(max, p.t-samples[i-1].t) : 0, 0);
-    return {samples, scores, captions, largestGap, lo, hi,
+    return {samples, scores, captions, largestGap, lo, hi, before, after, total:readings.length,
       route: scores && stress.items.some(p => (p.max ?? p.value) >= stress.threshold)
         ? "pressure" : samples.length ? "today" : scores ? "pressure" : "timeline"};
   }
@@ -5047,7 +5050,11 @@ for(const s of data.segments)if(s.audioUrl){if(!urls[s.audioUrl])throw Error('�
     if (!scores && data.pressure) messages.push("没有落在录音内的有效压力读数。请核对时区、时间与质量标记。");
     if (!samples.length && data.heart?.length) messages.push("录音外有心率采样，录音内没有。请核对时间与时区。");
     if (!samples.length && data.intervals?.length) messages.push("已读到活动或睡眠区间。区间均值无法还原逐点心率。");
-    if (largestGap > result.quality.maxGap) messages.push("录音内相邻心率采样最长相隔 " + Math.ceil(largestGap) + " 秒。超过 45 秒的空档会断开。");
+    if(samples.length && (active.before || active.after) && active.hi===data.duration && active.lo===0) {
+      const outside=[active.before?"录音前 "+active.before+" 个":"",active.after?"录音结束后 "+active.after+" 个":""].filter(Boolean).join("，");
+      messages.push("共读取 "+active.total+" 个心率点，"+outside+"。录音外的采样只用于判断前后变化。");
+    }
+    if (largestGap > result.quality.maxGap) messages.push("录音内相邻心率采样最长相隔 " + Number(largestGap.toFixed(3)) + " 秒。超过 45 秒的空档会断开。");
     if (samples.length && !result.moments.length && !result.rises.length) {
       messages.push("未检出符合条件的心率时段。检查前 10 分钟的基线、连续采样和活动记录，或直接按时间回听。");
     }
@@ -5424,7 +5431,7 @@ for(const s of data.segments)if(s.audioUrl){if(!urls[s.audioUrl])throw Error('�
     if (!s) return "";
     if (!data.heart.length)
       return `<section class="paper"><p class="eyebrow">同期身体记录</p><h2>暂无逐时心率</h2><p class="hint">${data.kind === "board" ? "这两次双麦台架只采集声音。" : data.intervals.length ? "已有区间记录可用于状态筛选。区间汇总无法画出一句话前后的心率曲线。" : "可在导入时加入有时间戳的 BPM 采样。"}</p></section>`;
-    return `<section class="chartbox"><header><div><p class="overline">同期身体记录</p><h2>${clock(s.start).slice(0, 5)} 附近的心率</h2></div><button class="tiny" data-action="window">前后 ${chartMinutes} 分钟 ▾</button></header>${chart(s)}<div class="chart-legend"><span><i></i>心率采样 · BPM</span><span><i></i>所选片段中点</span>${result.rises.length?"<span>浅色带 · 持续升高时段</span>":""}</div></section>`;
+    return `<section class="chartbox"><header><div><p class="overline">同期身体记录</p><h2>${clock((s.start+s.end)/2).slice(0, 5)} 附近的心率</h2></div><button class="tiny" data-action="window">前后 ${chartMinutes} 分钟 ▾</button></header>${chart(s)}<div class="chart-legend"><span><i></i>心率采样 · BPM</span><span><i></i>所选片段中点</span>${result.rises.length?"<span>浅色带 · 持续升高时段</span>":""}</div></section>`;
   }
   function stateTags(id) {
     return (result.byId[id]?.stateKeys || [])
