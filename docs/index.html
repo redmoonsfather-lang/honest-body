@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f8f9f4">
-  <meta name="description" content="点击压力曲线上的高点，从句首回听会议录音。Tap a stress peak to replay the full sentence from a meeting. An interactive audio timeline in English and Chinese.">
+  <meta name="description" content="按转写、心率时段或独立压力读数回听原话。Replay audio by transcript, heart rate interval or independent stress score.">
   <meta property="og:title" content="诚实的身体 · Honest Body">
-  <meta property="og:description" content="点一下压力曲线，听听那一刻说了什么。Tap a stress peak to hear what was said.">
+  <meta property="og:description" content="谁答应了周五复测？点开听原话。Who promised to run the test again on Friday?">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://redmoonsfather-lang.github.io/honest-body/">
   <meta property="og:image" content="https://redmoonsfather-lang.github.io/honest-body/media/replay-preview.png">
@@ -45,8 +45,16 @@
 
   <main class="wrap">
     <div class="intro">
-      <h1 data-copy="heading">压力升高时，说了什么？</h1>
-      <p data-copy="intro">点曲线上的编号，从句首回听当时的对话。</p>
+      <h1 data-copy="heading">谁答应了周五复测？</h1>
+      <p data-copy="intro">点第 3 个高点听原话。没有手表，也能用字幕搜索。</p>
+    </div>
+    <div class="entry">
+      <div class="modes" role="group" aria-label="回听方式 / Replay by">
+        <button type="button" data-mode="pressure" data-copy="pressureTab" aria-pressed="true">压力高点</button>
+        <button type="button" data-mode="heart" data-copy="heartTab" aria-pressed="false">心率时段</button>
+        <button type="button" data-mode="audio" data-copy="audioTab" aria-pressed="false">搜原话</button>
+      </div>
+      <a class="forward own" href="studio.html#import"><span data-copy="own">用自己的录音</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
     <noscript>互动演示需要 JavaScript。You can also play the sample directly.
       <a href="media/meeting-zh.mp3">中文录音</a> · <a href="media/meeting-en.mp3">English audio</a>
@@ -58,6 +66,23 @@
           <h2 id="recording" data-copy="meeting">返回键试用复盘</h2>
           <span class="demo" data-copy="sample">合成示例</span>
         </div>
+        <div id="heartPanel" hidden>
+          <div class="hr-scale"><span data-copy="hrLabel">合成心率 · BPM</span><span data-copy="hrLevel">基线 70 → 85</span></div>
+          <svg id="pulse" viewBox="0 0 600 108" preserveAspectRatio="none" aria-hidden="true">
+            <path class="grid" d="M0 22H600 M0 88H600"/>
+            <rect id="period" y="0" height="108" fill="#d2f4a9" fill-opacity=".2"/>
+            <path id="bpmLine" fill="none" stroke="#d2f4a9" stroke-width="2.2" vector-effect="non-scaling-stroke"/>
+          </svg>
+          <div class="hr-axis"><span>14:59</span><span>15:09</span><span>15:19</span></div>
+          <button id="hearInterval" type="button"><svg aria-hidden="true"><use href="#play"/></svg><span data-copy="hrPlay">听时段内的一句</span></button>
+        </div>
+        <div id="audioPanel" hidden>
+          <label for="find" data-copy="find">搜这段录音的转写</label>
+          <input id="find" autocomplete="off" type="search" maxlength="100" placeholder="周五">
+          <p id="hits" aria-live="polite"></p>
+          <button id="hearMatch" type="button"><svg aria-hidden="true"><use href="#play"/></svg><span data-copy="hearMatch">听第一条结果</span></button>
+        </div>
+        <div id="stressPanel">
         <div class="scale"><span data-copy="stress">压力曲线</span><span data-copy="units">0–3 分</span></div>
         <div class="plot" id="plot">
           <svg id="trace" viewBox="0 0 600 150" preserveAspectRatio="none" aria-hidden="true">
@@ -76,6 +101,7 @@
           <div id="markers"></div>
         </div>
         <div class="axis" aria-hidden="true"><span>0:00</span><span>0:46</span></div>
+        </div>
         <div class="wave">
           <canvas id="waveform" aria-hidden="true"></canvas>
           <input type="range" id="seek" min="0" max="46.26" step=".01" value="0" aria-label="跳到录音时间">
@@ -100,6 +126,7 @@
           <p id="captionText" data-copy="overview">两位试用者没找到返回键。团队决定把它固定在左上角，周五再请三人复测。</p>
         </div>
         <audio id="audio" preload="auto" playsinline></audio>
+        <p class="scope" id="scope"></p>
       </section>
 
       <section class="quotes" aria-labelledby="quotesTitle">
@@ -114,14 +141,17 @@
 
     <aside class="more">
       <div>
-        <h2 data-copy="more">把一天的记录放在一起</h2>
-        <p data-copy="moreText">在完整版查看全天曲线、回听其他录音，或把原话加入待办。</p>
+        <h2 data-copy="more">用合成文件试一次导入</h2>
+        <p data-copy="moreText">下载中英文录音、字幕和两份独立的传感器数据。解压后按包内说明导入，也可直接在工作台试样例。</p>
       </div>
+      <div class="extra-links">
+      <a class="sample-download" href="media/sample-kit.zip" download="honest-body-samples.zip" data-copy="download">下载样例 ZIP</a>
       <a class="forward" href="studio.html#life"><span data-copy="studio">打开完整版</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
     </aside>
   </main>
   <footer class="wrap">
-    <p data-copy="privacy">语音、转写和压力读数均为合成示例，无需登录或上传文件。时间重合只用于定位原话，无法判断压力的原因。</p>
+    <p data-copy="privacy">演示语音、字幕和读数全部合成。无需登录，文件在本机读取。时间重合仅供回听，不能推断情绪或因果。</p>
     <a id="guide" href="https://github.com/redmoonsfather-lang/honest-body#readme" data-copy="guide">使用说明</a>
     <a href="https://github.com/redmoonsfather-lang/honest-body/issues" data-copy="feedback">反馈</a>
     <a class="mobile-repo" href="https://github.com/redmoonsfather-lang/honest-body">GitHub ↗</a>

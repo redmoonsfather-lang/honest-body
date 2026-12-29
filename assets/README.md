@@ -26,3 +26,7 @@
 中文版沿用 briefing.wav 的七段台词。英文版为同一虚构场景重新编写英文对白，使用 OpenAI Sound 的两种合成声音分角色生成，在本机按原有时间窗剪辑、调整电平并合成。两个版本均为 46.26 秒。网页播放 24 kHz 单声道 MP3。波形分别从各自的音轨计算，压力样例来自同一份独立合成序列。
 
 The Chinese track uses the original synthetic meeting. The English adaptation uses two synthetic voices generated with OpenAI Sound, edited and level-matched to the same seven time windows. Each waveform is measured from its own final audio. Both versions share the synthetic stress trace from lib/briefing.js. No personal recording, transcript or wearable export is included.
+
+## 三种回听方式的练习文件
+
+`lib/review.js` 生成 20 分钟的模拟心率，每 5 秒一个 BPM 读数。录音从第 11 分钟开始，前后读数供计算基线与持续时间。`tools/build_replay.cjs` 用工作台的同一套规则算出心率时段与候选句。`tools/build_sample_kit.py` 只读取双语演示数据和两份成品 MP3，生成字幕、独立压力和心率 CSV。时间窗口练习额外使用一个独立的 30 秒合成值。处理过程不需要任何用户导出。

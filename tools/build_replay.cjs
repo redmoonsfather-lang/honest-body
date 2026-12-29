@@ -50,7 +50,15 @@ function waveform(lang) {
   return values.map(n => Math.round(100 * Math.sqrt(n / max)));
 }
 
+const { sampleHeart } = require("../lib/review.js");
+const sensor = {...sample, heart:sampleHeart()};
+const analysis = require("../lib/engine.js").analyze(sensor);
+const pick = analysis.moments[0];
+const rise = analysis.byId[pick].rise;
+assert.equal(pick, "brief-6");
+assert.equal(rise.end-rise.start,120);
 const demo = {
+  heart: {points:sensor.heart.map(p=>[p.t,p.bpm]),rise,index:sensor.segments.findIndex(s=>s.id===pick)},
   duration: sample.duration, segments,
   pressure: sample.pressure.points.map(({ t, value }) => [t, value]),
   waveform: { zh: waveform("zh"), en: waveform("en") }

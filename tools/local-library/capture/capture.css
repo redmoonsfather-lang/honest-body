@@ -6,3 +6,24 @@ input{display:block;width:100%;margin-top:9px;background:#fafcf8;border:1px soli
 button{font:inherit;font-size:14px;border:1px solid #b7c8bc;border-radius:8px;color:#194936;background:white;padding:10px 18px;cursor:pointer}.primary{background:#175844;color:white;border-color:#175844}button:disabled{opacity:.45;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #82abd3;outline-offset:2px}#stop{color:#9b412c}.controls{margin:20px 0 10px}#status,#saved{font-size:14px;line-height:1.6}#status{color:#244d3f}#saved{margin:8px 0}audio{width:100%}.links{flex-wrap:wrap;margin-top:15px;font-size:14px}.links a{text-decoration:underline;text-underline-offset:3px}[hidden]{display:none!important}
 @media(max-width:520px){.frame{width:calc(100% - 24px)}main{padding-top:24px}.card{padding:16px}.intro{font-size:14px}h1{font-size:30px}button{padding:9px 13px}}
 .sourcelabel{display:block;margin-top:16px}select{display:block;margin-top:7px;width:100%;border:1px solid #bdcec1;background:#fafcf8;color:inherit;border-radius:8px;padding:10px;font:inherit}#boardState{font-size:14px;color:#576a63}
+
+[hidden] {display:none!important}
+.plan,.checks,#timing {background:#eff4ea;border-radius:14px;padding:16px 20px;margin:18px 0;color:#203e33;line-height:1.6}
+.plan summary {font-size:17px;font-weight:650;cursor:pointer}
+.plan p,.capability {color:#436052;font-size:15px;line-height:1.55}
+.plan ol,.checks ul {padding-left:1.4em;margin:8px 0}
+.plan li,.checks li {margin:6px 0}
+.capability {margin-bottom:14px}
+#stage {margin-bottom:10px}
+#mark {background:#1c513c;color:white}
+#mark:disabled {opacity:.65}
+#timing p,.checks p {overflow-wrap:anywhere}
+button,.links a,select {min-height:44px;font-size:15px}
+.links a {display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:4px}
+:focus-visible {outline:3px solid #386a48;outline-offset:3px}
+@media(max-width:520px){
+  .values {gap:8px;flex-wrap:wrap}
+  .device,.links,.controls {gap:10px;flex-wrap:wrap}
+  .plan,.checks,#timing {padding:12px}
+  .links a {font-size:14px}
+}

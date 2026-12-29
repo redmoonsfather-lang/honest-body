@@ -1,7 +1,7 @@
 (() => {
   "use strict";
   const $ = id => document.getElementById(id);
-  const { duration, segments, pressure, waveform } = window.honestBodySample;
+  const { duration, segments, pressure, heart, waveform } = window.honestBodySample;
   const peaks = segments.filter(s => s.peak !== undefined);
   const audio = $("audio"), seek = $("seek"), canvas = $("waveform");
   const context = canvas.getContext("2d");
@@ -12,14 +12,17 @@
     title:"诚实的身体 · Honest Body | 回听演示"
   };
   const en = {
-    brand:"Honest Body", heading:"What was said when stress peaked?",
-    intro:"Tap a number on the curve to hear the sentence from the start.",
+    brand:"Honest Body", heading:"Who promised a Friday retest?",
+    own:"Use my audio · 中文", pressureTab:"Stress", heartTab:"Heart rate", audioTab:"Search",
+    hrLabel:"Synthetic HR · BPM", hrLevel:"Baseline 70 → 85", hrPlay:"Hear a sentence from this interval",
+    find:"Search the transcript", hearMatch:"Play the first match", download:"Sample ZIP",
+    intro:"Tap peak 3 to hear the promise. No wearable? Search the transcript.",
     meeting:"Back button usability test", sample:"Synthetic demo", stress:"Stress score", units:"0–3 scale",
     playAll:"Play all", restart:"From start", summary:"Summary",
     overview:"Two people missed the back button. The team will pin it to the top left and run the test again on Friday.",
-    quotes:"What they said", transcript:"Full transcript", more:"See the whole day",
-    moreText:"Explore the day’s timeline, replay other recordings or turn a quote into a task.",
-    studio:"Full demo in Chinese", privacy:"All speech, transcripts and scores are synthetic. No sign-in or uploads. The timeline matches timestamps and cannot tell you what caused a change in stress.",
+    quotes:"What they said", transcript:"Full transcript", more:"Try importing the sample files",
+    moreText:"Unzip both recordings, subtitles and separate sensor files. Follow the included guide in the Chinese workspace.",
+    studio:"Chinese workspace", privacy:"All speech, transcripts and readings are synthetic. No sign-in or upload. Timing alone cannot establish emotions or causes.",
     guide:"Guide", feedback:"Feedback", error:"Audio unavailable. Try again or open the file.", openAudio:"Open audio",
     researcher:"Researcher", designer:"Designer", play:"Play", pause:"Pause", resume:"Resume",
     start:"Play from sentence start", retry:"Retry", score:"", second:"s", peak:"Peak",
@@ -30,6 +33,8 @@
   const url = new URL(location.href);
   const requested = url.searchParams.get("lang");
   let lang = ["en", "zh"].includes(requested) ? requested : (/^zh/i.test(navigator.language) ? "zh" : "en");
+  const modes = ["pressure","heart","audio"];
+  let mode = modes.includes(url.searchParams.get("mode")) ? url.searchParams.get("mode") : "pressure";
   let copy, rows = [], pins = [], single = null, finished = false, playing = false;
   let position = 0, pending = null, frame = 0, version = 0, caption = "";
   const percent = t => (t / duration * 100) + "%";
@@ -97,6 +102,38 @@
     return row;
   }
 
+  const pick = segments[heart.index];
+  const hrX = t => (t + 660) / 1200 * 600;
+  $("bpmLine").setAttribute("d", "M" + heart.points.map(([t,bpm]) => hrX(t)+","+(88-(bpm-70)*4.4)).join("L"));
+  $("period").setAttribute("x",hrX(heart.rise.start));
+  $("period").setAttribute("width",hrX(heart.rise.end)-hrX(heart.rise.start));
+  const instructions = {
+    zh: {
+      pressure:[zh.intro, zh.quotes, "高点来自一份独立的压力表。录音和心率都不会生成压力分数。"],
+      heart:["点「听时段内的一句」，再听它的前后文。","同期原话与上下文","15:10 至 15:12，心率持续升高。录音只覆盖其中 46 秒。按承诺等文字线索选句，无法据此判断原因。"],
+      audio:["试搜「周五」，也可以改搜「返回键」。","搜索结果","只用录音与字幕即可搜索。没有字幕时，仍可在工作台拖动进度回听。"]
+    },
+    en: {
+      pressure:[en.intro, en.quotes, "An independent stress file supplies the peaks. Audio and heart rate never generate a stress score."],
+      heart:["Play a sentence from the interval, then listen to what came before and after.","Nearby sentences","Heart rate rose from 15:10 to 15:12. The recording covers 46 seconds of that interval. Wording helps pick a sentence. Timing does not tell us why."],
+      audio:["Try “Friday” or search for “back button”.","Search results","Search uses audio and subtitles only. With audio alone you can still scrub through the recording in the workspace."]
+    }
+  };
+  let matches=[];
+  function showResults() {
+    const word = $("find").value.trim().toLowerCase();
+    matches=segments.filter(s=>(s[lang]+" "+copy[s.speaker]).toLowerCase().includes(word));
+    $("hits").textContent = lang==="zh" ? (matches.length ? "找到 "+matches.length+" 句" : "没有匹配的句子，换个词试试。") :
+      (matches.length ? matches.length + (matches.length===1?" match":" matches") : "No matches. Try another word.");
+    $("hearMatch").disabled=!matches.length;
+    rows=rows.filter(({row})=>!$("quotes").contains(row));
+    $("quotes").replaceChildren(...matches.map(s=>makeRow(s,false)));
+    caption="";
+    refresh();
+  }
+  $("find").addEventListener("input",showResults);
+  $("hearMatch").addEventListener("click",()=>{if(matches.length)toggleSegment(matches[0]);});
+  $("hearInterval").addEventListener("click",()=>toggleSegment(pick));
   function renderLocale() {
     copy = lang === "zh" ? zh : en;
     document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
@@ -105,6 +142,14 @@
     for (const button of document.querySelectorAll("[data-lang]")) {
       button.setAttribute("aria-pressed", button.dataset.lang === lang);
     }
+    for (const button of document.querySelectorAll("[data-mode]")) button.setAttribute("aria-pressed",button.dataset.mode===mode);
+    $("stressPanel").hidden = mode!=="pressure";
+    $("heartPanel").hidden = mode!=="heart";
+    $("audioPanel").hidden = mode!=="audio";
+    const [instruction, quotes,scope]=instructions[lang][mode];
+    document.querySelector("[data-copy=intro]").textContent=instruction;
+    $("quotesTitle").textContent=quotes;
+    $("scope").textContent=scope;
     $("guide").href = "https://github.com/redmoonsfather-lang/honest-body" +
       (lang === "en" ? "/blob/main/README.en.md" : "#readme");
     $("raw").href = "media/meeting-" + lang + ".mp3";
@@ -125,7 +170,25 @@
       return pin;
     });
     $("markers").replaceChildren(...pins);
-    $("quotes").replaceChildren(...peaks.map(s => makeRow(s, true)));
+    $("quotes").replaceChildren();
+    if (mode==="pressure") $("quotes").replaceChildren(...peaks.map(s => makeRow(s, true)));
+    if (mode==="heart") {
+      const neighbors=segments.slice(heart.index-1, heart.index+2);
+      $("quotes").replaceChildren(...neighbors.map(s => {
+        const row=makeRow(s,false);
+        if(s===pick) {
+          const tag=document.createElement("span");
+          tag.className="candidate";
+          tag.textContent=lang==="zh"?"时段候选":"Suggested";
+          row.querySelector(".meta").prepend(tag);
+        }
+        return row;
+      }));
+    }
+    if(mode==="audio") {
+      $("find").value=$("find").placeholder=lang==="zh"?"周五":"Friday";
+      showResults();
+    }
     $("all").replaceChildren(...segments.map(s => makeRow(s, false)));
     caption = "";
     refresh();
@@ -141,6 +204,11 @@
       $("toggle").querySelector("span").textContent = !$("error").hidden ? copy.retry :
         playing ? copy.pause : (finished && single) ? copy.single :
         (position > 0 && !finished) ? copy.resume : copy.playAll;
+      for(const [id,target,label] of [["hearInterval",pick,copy.hrPlay],["hearMatch",matches[0],copy.hearMatch]]) {
+        const active=playing && single===target;
+        $(id).querySelector("use").setAttribute("href",active?"#pause":"#play");
+        $(id).querySelector("span").textContent=active ? copy.pause : label;
+      }
       $("restart").hidden = position === 0 && !playing && !single;
       const segment = $("segment");
       segment.hidden = !s;
@@ -270,6 +338,19 @@
       if (single) position = single.start;
       finished = false;
       pending = position;
+      renderLocale();
+    });
+  }
+  for(const button of document.querySelectorAll("[data-mode]")) {
+    button.addEventListener("click",()=>{
+      if(mode===button.dataset.mode) return;
+      stop();
+      mode=button.dataset.mode;
+      url.searchParams.set("mode",mode);
+      if(location.protocol !== "file:") history.replaceState(null,"",url);
+      position=0; single=null; finished=false; pending=null;
+      $("error").hidden=true;
+      $("transcript").open=false;
       renderLocale();
     });
   }

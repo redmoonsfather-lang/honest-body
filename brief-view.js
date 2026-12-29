@@ -95,7 +95,7 @@
     a.onended=()=>{if(active())halt();};
     a.onloadedmetadata=async()=>{
       if(!active())return;
-      if(!Number.isFinite(a.duration) || clip.start>=a.duration){fail("所选原句超出了音频范围。");return;}
+      if(Number.isNaN(a.duration) || clip.start>=a.duration){fail("所选原句超出了音频范围。");return;}
       try{
         const resume=live.resume.get(button);
         a.currentTime=resume>=clip.start && resume<clip.end ? resume : Math.max(0,clip.start);
@@ -199,6 +199,9 @@
     cards.forEach((card,i)=>{
       const peaks=card.points.filter(p=>Number.isFinite(p.t)&&p.t>=lo&&p.t<=hi);
       const mark=(x,y)=>`<rect class="score-label-bg" x="${x-10}" y="${Math.max(0,y-22)}" width="20" height="15" rx="5"/><text x="${x}" y="${Math.max(0,y-22)+11}" text-anchor="middle">${num(i+1)}</text>`;
+      // One declared window can cover several sentences. Never draw overlapping
+      // numbered peaks that imply different readings for those sentences.
+      if (!peaks.length && card.windows?.length && !data.pressure?.originalImage) return;
       layers.push(`<g ${markerAttrs(card,i)}>`);
       if(!peaks.length){
         for(const w of card.windows){
@@ -214,8 +217,8 @@
     });
     layers.push(`<line class="brief-cursor" data-brief-cursor x1="${plotLeft}" x2="${plotLeft}" y1="2" y2="63" opacity="0"/>`);
     return `<section class="score-panel"><div class="score-label"><h3>${coarse?"时段压力范围":"压力轨迹"}</h3><span>${score(signal.low)}–${score(signal.high)} ${esc(signal.unit)}</span></div>
-      <div class="brief-plot"><svg viewBox="0 0 400 65" role="group" aria-label="${coarse?'截图估读时段':'压力曲线'}，点编号回听原话" preserveAspectRatio="none">${layers.join("")}</svg></div>
-      <div class="brief-axis"><span>${coarse?stamp(data,lo).slice(0,5):position(0)}</span><span>点编号回听原话</span><span>${coarse?stamp(data,hi).slice(0,5):elapsed(hi-lo)}</span></div></section>`;
+      <div class="brief-plot"><svg viewBox="0 0 400 65" role="group" aria-label="${coarse?'压力读数覆盖时段，见下方原话':'压力曲线，点编号回听原话'}" preserveAspectRatio="none">${layers.join("")}</svg></div>
+      <div class="brief-axis"><span>${coarse?stamp(data,lo):position(0)}</span><span>${coarse?"按时段查看下方原话":"点编号回听原话"}</span><span>${coarse?stamp(data,hi):elapsed(hi-lo)}</span></div></section>`;
   }
   function waveform(values) {
     if(!Array.isArray(values)||!values.length)return "";
@@ -287,7 +290,7 @@
     });
     const windows=(c.windows||[]).map(w=>Number.isFinite(w.peakValue)&&Number.isFinite(w.centerTime)
       ?`${w.displayTime||stamp(data,w.centerTime).slice(0,5)} 左右 · 约 ${score(w.peakValue)} ${w.unit||"分"}`
-      :`${stamp(data,w.start).slice(0,5)}–${stamp(data,w.end).slice(0,5)} · 约 ${score(w.min)}–${score(w.max)} ${w.unit||"分"}`);
+      :`${stamp(data,w.start)}–${stamp(data,w.end)} · ${w.min===w.max?score(w.min):"约 "+score(w.min)+"–"+score(w.max)} ${w.unit||"分"}`);
     return [...points,...windows].join(" / ");
   }
   function timeMeta(data,group,c){
@@ -319,7 +322,7 @@
     const mediaCount=all.filter(c=>c.playable).length;
     const hasConfirmedPeak=cards.some(c=>c.points.some(p=>p.kind==="peak" && p.precisionSeconds<60));
     const sectionTitle=coarse?"高值时段原话":hasConfirmedPeak?"高点原话":"读数对应的原话";
-    const note=coarse?'<p class="brief-caution">每句取自相应高值时窗。</p>':"";
+    const note=coarse?'<p class="brief-caution">读数覆盖整个时段。以下按原话内容选句，同一窗口内的句子共用一个读数。</p>':"";
     const firstRows=cards.map(row).join("");
     const additional=extra.length?`<details class="brief-extra">
       <summary>其他关联片段 · ${extra.length}</summary>
@@ -350,12 +353,23 @@
       const ordered=[...groups].sort((a,b)=>Number(b.id===report.preferredGroupId)-Number(a.id===report.preferredGroupId)||a.start-b.start);
       const unmatched=report.unmatched||[];
       let msg="";
-      if(!ordered.length)msg='<section class="brief-empty"><h2>暂时没有能配上原话的高点</h2><p>可以先按录音时间读转写，也可以补充同期压力记录。</p><button class="secondary" data-go="day">查看全天转写</button></section>';
-      const unlinked=unmatched.filter(s=>!s.windows?.length && (s.kind==="point"||s.kind==="peak"||s.points?.length||Number.isFinite(s.value)));
-      const unmatchedInfo=unlinked.length?`<aside class="brief-unlinked"><h3>未配到原话的读数</h3><ul>${unlinked.map(item=>{const p=item.points?.[0]||item;return `<li>${Number.isFinite(p.t)?stamp(data,p.t).slice(0,p.precisionSeconds>=60?5:8):""}　${score(p.value)} ${esc(p.unit||state.signal.unit)}</li>`;}).join("")}</ul></aside>`:"";
+      if(!state.signal.points.length && !state.signal.ranges.length) {
+        msg='<section class="brief-empty"><h2>没有同期压力读数</h2><p>压力需要独立 CSV。心率仅用来找时段，活动均值只能提供背景。</p><button class="secondary" data-go="timeline">按录音回听</button></section>';
+      }else if(!ordered.length) {
+        const noText=!data.segments?.some(s=>!s.untranscribed && s.text?.trim());
+        msg=`<section class="brief-empty"><h2>${noText?"未提供字幕":"暂时没有能配上原话的高点"}</h2><p>${noText?"按读数附近的录音回听，补字幕后可定位原话。":"可按时间回听，或在完整曲线中核对时间与阈值。"}</p><button class="secondary" data-go="timeline">按录音回听</button></section>`;
+      }
+      const unlinked=unmatched.filter(s=>s.matched!=="ambiguous");
+      const unmatchedInfo=unlinked.length?`<aside class="brief-unlinked brief-sheet" data-record-start="0" data-record-end="${data.duration}"><h3>未配到字幕的读数</h3><ul>${unlinked.map(item=>{
+        const p=item.points?.[0]||item, w=item.windows?.[0];
+        const when=w?stamp(data,w.start)+"–"+stamp(data,w.end):stamp(data,p.t);
+        const label=when+" · "+score(w?.max??p.value)+" "+(p.unit||state.signal.unit);
+        const path=item.audio?state.registry.push({card:item,window:item.audio})-1:null;
+        return `<li>${esc(label)}${path==null?"":`<button class="brief-play" type="button" data-brief-play="${path}" aria-label="回听 ${esc(when)} 附近的录音" aria-pressed="false">${icon("play")}</button>`}</li>`;
+      }).join("")}</ul></aside>`:"";
       reader.innerHTML=ordered.map((g,i)=>renderGroup(state,g,i,ordered.length>1)).join("")+msg+unmatchedInfo;
       fillTracks(state);
-      if(!ordered.length && !unlinked.length)details.open=true;
+      if(!ordered.length && !unlinked.length && (state.signal.points.length || state.signal.ranges.length))details.open=true;
     }
     details.ontoggle=()=>{
       if(live!==state)return;
@@ -412,5 +426,5 @@
     host.onchange=e=>seek(e,true);
     draw();
   }
-  root.MemoryBriefView={mount,unmount,navIcon:icon};
+  root.MemoryBriefView={mount,unmount,navIcon:icon,pause:()=>halt(true)};
 })(globalThis);

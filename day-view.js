@@ -251,9 +251,10 @@
       window.removeEventListener("storage",storageEvent);
       mounts.delete(container);
     }
+    dispose.pause=stop;
     mounts.set(container,dispose); render();
     return dispose;
   }
-  host.MemoryDay={mount,unmount:container=>mounts.get(container)?.(),rowsFor,conversations,extracts};
+  host.MemoryDay={mount,pause:container=>mounts.get(container)?.pause(),unmount:container=>mounts.get(container)?.(),rowsFor,conversations,extracts};
   if(typeof module!=="undefined") module.exports=host.MemoryDay;
 })(globalThis);

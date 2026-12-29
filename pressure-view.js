@@ -243,5 +243,5 @@
     };
     render(state);
   }
-  root.MemoryPressureView={mount,unmount};
+  root.MemoryPressureView={mount,unmount,pause:stop};
 })(globalThis);

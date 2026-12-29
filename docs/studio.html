@@ -1769,6 +1769,79 @@ body:has(.studio-sheet[open]) { overflow: hidden; }
   .studio-brand .studio-mark { grid-row: 1; width: 20px; height: 20px; }
   .studio-tagline { grid-column: 1 / -1; }
 }
+
+/* First replay. Keep the data source and the three entry points together. */
+.studio .channels, .studio .trial-strip {
+  display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center;
+  padding:12px 0 16px; margin-bottom:18px; border-bottom:1px solid var(--edge);
+  color:var(--soft); font-size:15px; line-height:1.55;
+}
+.studio .channels p, .studio .rise-choice p { margin:0; }
+.studio .channel-note { flex-basis:100%; }
+.studio .channels audio { width:100%; }
+.studio .channel-options { display:flex; padding:3px; background:var(--mint); border-radius:14px; }
+.studio .channel-options button, .studio .trial-strip button {
+  min-height:44px; padding:8px 14px; line-height:1.3; color:var(--green); font-weight:600;
+  font-size:15px; background:transparent; border:none; border-radius:11px;
+}
+.studio .trial-strip { gap:8px; }
+.studio .trial-strip button { background:var(--mint); }
+.studio .channel-options button:is(:hover,[aria-current]), .studio .trial-strip button:hover {
+  color:var(--ink); background:var(--panel); box-shadow:0 1px 4px #15220724;
+}
+.studio .rise-choice { margin:18px 0; }
+.studio .rise-choice > p {color:var(--green);font-weight:600;font-size:15px;font-variant-numeric:tabular-nums;}
+.studio .adjacent {margin-top:18px;}
+.studio .near-line {display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px;border-radius:12px;}
+.studio .near-line small {color:var(--soft);font-size:14px;}
+.studio .near-line p {margin:4px 0;overflow-wrap:anywhere;font-size:17px;}
+.studio .near-line.is-focus {background:var(--mint);}
+.studio .near-line .circle {flex-shrink:0;}
+.studio .chart-legend {flex-wrap:wrap;}
+.studio .channels button:focus-visible, .studio .trial-strip button:focus-visible {outline:3px solid var(--green);outline-offset:3px;}
+.studio[data-page="import"] .studio-switcher[hidden], .studio[data-page="import"] #dateTag[hidden] {display:none;}
+@media(max-width:600px) {
+ .studio .channel-options {width:100%;}
+ .studio .trial-strip strong {width:100%;}
+ .studio .channel-options button, .studio .trial-strip button {flex:1;padding:6px 3px;font-size:14px;}
+ .studio .trial-strip {gap:5px;}
+ .studio .near-line {padding:10px 6px;}
+}
+
+.studio .brief-unlinked.brief-sheet {display:block; padding:16px; border:1px solid var(--edge);}
+.studio .brief-unlinked li {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}
+.studio .brief-unlinked .brief-play {position:static;min-height:44px;min-width:44px;}
+
+.studio .field audio {width:100%;margin-top:8px;}
+.studio .field {min-width:0;}
+.studio #importForm input, .studio #importForm select {min-width:0;max-width:100%;}
+
+.studio .batch-take {margin:-4px 0 18px;border-bottom:1px solid var(--edge);padding-bottom:10px;font-size:15px;color:var(--soft);}
+.studio .batch-take summary {cursor:pointer;color:var(--green);font-weight:600;line-height:44px;}
+.studio .batch-take input {max-width:100%;min-height:44px;}
+.studio .batch-take p {margin:8px 0;line-height:1.55;}
+
+.studio .raw-window {display:grid;justify-items:center;gap:12px;margin-bottom:16px;font-variant-numeric:tabular-nums}
+.studio .raw-window strong {font-size:16px}
+
+.studio .rail {margin-bottom:14px}
+.studio .rail .tick {display:grid;place-items:center;pointer-events:none}
+.studio .rail #cueSeek {
+  width:100%;height:44px;position:absolute;left:0;top:50%;transform:translateY(-50%);
+  opacity:0;cursor:pointer;touch-action:pan-y;margin:0;
+}
+.studio .rail:has(#cueSeek:focus-visible) {outline:3px solid var(--green);outline-offset:6px}
+.studio .studio-skip, .studio .studio-meta .back-to-life, .studio .studio-switcher,
+.studio .studio-switcher #dataset,.studio .daypick,.studio #view :is(.tiny,.filter,.secondary,.primary,.outline,.circle),
+.studio #view :is(input:not([type=checkbox]),select) {min-height:44px}
+.studio #view .circle {min-width:44px;min-height:44px}
+.studio .studio-meta .back-to-life {margin-block:-10px}
+.studio .studio-meta .back-to-life:focus-visible {outline:2px solid var(--green)}
+.studio #view .field input[type=file] {padding-block:8px}
+.studio #view .formgrid label:has(input[type=checkbox]) {display:inline-flex;align-items:center;gap:8px;min-height:44px}
+
+.studio #view details > summary {min-height:44px;cursor:pointer;box-sizing:border-box}
+.studio #view .dv-group > summary {padding-block:10px}
 </style><style>.score-panel.score-photo {background:#202831;color:#eef2f4}
 .score-photo .score-label h3,.score-photo .brief-axis {color:#e3e8ec}
 .score-photo .score-origin {position:relative;padding:2px 0;color:#d4dfe6;font:inherit;font-size:.75rem;text-decoration:underline;text-underline-offset:3px}
@@ -2036,7 +2109,7 @@ body:has(.studio-sheet[open]) { overflow: hidden; }
   <a class="studio-brand" href="#life" aria-label="诚实的身体首页">
     <svg class="studio-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M6.5 16v1m3.8-6v10m3.8-14v18m3.8-14v10m3.8-12v14m3.8-9v4" stroke="#f6f7ed" stroke-width="1.9" stroke-linecap="round"/></svg>
     <span>诚实的身体</span>
-    <small class="studio-tagline">点一下压力曲线，听听那一刻说了什么</small>
+    <small class="studio-tagline">按原话、心率时段或压力读数回听</small>
   </a>
   <nav id="nav" class="studio-nav" aria-label="主导航"></nav>
   <div class="studio-provenance"><span id="sourceChip" class="studio-source"></span><small>上海时间 · UTC+8</small></div>
@@ -2117,16 +2190,34 @@ body:has(.studio-sheet[open]) { overflow: hidden; }
   }
   function episodes(points, intervals, delta, sustain) {
     const result = [];
-    // Work at most once per 10s bin when testing candidate onsets. Use raw timestamps,
-    // including the two ends of the sustained run, for the actual coverage test.
-    let next = -Infinity;
+    // Test every observed onset. A ten-second grid misses a two-minute rise
+    // whose first sample falls just after a grid boundary. Maintain the sorted
+    // preceding window incrementally instead of sorting it at every tick.
+    const history=[];
+    let left=0, lastGap=-1, skipUntil=-1;
+    function rank(value) {
+      let lo=0, hi=history.length;
+      while(lo<hi) {
+        const mid=(lo+hi)>>>1;
+        if(history[mid]<value)lo=mid+1;
+        else hi=mid;
+      }
+      return lo;
+    }
     for (let i = 0; i < points.length; i++) {
-      const first = points[i];
-      if (first.t < next) continue;
-      next = first.t + 10;
-      const history = points.slice(lower(points, first.t - BASE), i);
-      if (!covered(history, first.t - BASE, first.t)) continue;
-      const base = median(history.map(p => p.bpm));
+      const first=points[i];
+      if(i>0) {
+        const prior=points[i-1];
+        history.splice(rank(prior.bpm),0,prior.bpm);
+        if(first.t-prior.t>GAP) lastGap=i;
+      }
+      while(left<i && points[left].t<first.t-BASE) {
+        history.splice(rank(points[left].bpm),1);
+        left++;
+      }
+      if(i<=skipUntil || history.length<2 || lastGap>left || points[left].t>first.t-BASE+GAP) continue;
+      const mid=history.length>>>1;
+      const base=history.length%2 ? history[mid] : (history[mid-1]+history[mid])/2;
       if (first.bpm - base < delta) continue;
       let last = i;
       while (last + 1 < points.length && points[last+1].t - points[last].t <= GAP
@@ -2135,7 +2226,7 @@ body:has(.studio-sheet[open]) { overflow: hidden; }
       if (points[last].t - first.t < sustain || moving(intervals, first.t, points[last].t + 0.001)) continue;
       const amount = median(points.slice(i, last + 1).map(p => p.bpm)) - base;
       result.push({start:first.t, end:points[last].t, base, amount});
-      i = last;
+      skipUntil = last;
     }
     return result;
   }
@@ -2145,6 +2236,8 @@ body:has(.studio-sheet[open]) { overflow: hidden; }
     if (/(我来|我负责|我会|我答应|我记下|交给我|由我|答应|约定|承诺|待办)/.test(str)) score += 3;
     if (/(谁|哪[个些一]|为什么|怎么|是否|能不能|确认一下|再问|[？?])/.test(str)) score += 2;
     if (/([0-9]+|[一二三四五六七八九十]+[天份组次周个点分钟])/u.test(str)) score++;
+    if (/\b(i['’]ll|i will|i promise|i can take|let me|i agree)\b/i.test(str)) score+=3;
+    if (/\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday|tomorrow|deadline)\b/i.test(str)) score++;
     if (segment.soundRise === true) score++;
     return score;
   }
@@ -2245,7 +2338,10 @@ body:has(.studio-sheet[open]) { overflow: hidden; }
       : `三组使用同一次录音中的 ${common.length} 个可比片段，统一回听 ${seconds} 秒；重合片段只评一次。`;
     if (raw.length && !hasMotion && speech.length) message += " 未提供走动或运动区间，活动影响未知。";
     if (hasMotion && speech.length) message += " 仅排除了已记录的活动。";
-    return {moments, groups, blind, byId, availableStates:STATES.filter(x=>rows.some(s=>byId[s.id].stateKeys.includes(x))),
+    const midnight = (Date.parse(date+"T00:00:00Z")-data.startMs)/1000 -
+      (numeric(data.utcOffsetMinutes) ? data.utcOffsetMinutes : -new Date(data.startMs).getTimezoneOffset())*60;
+    const visibleRises = rises.filter(r => overlap(r.start,r.end,Math.max(0,midnight),Math.min(data.duration,midnight+86400)));
+    return {moments, rises:visibleRises, groups, blind, byId, availableStates:STATES.filter(x=>rows.some(s=>byId[s.id].stateKeys.includes(x))),
       quality:{message,heartCount:raw.length,segmentCount:speech.length,eligibleCount:uniqueWindows.length,commonCount:common.length,
         maxGap:GAP,hasMotion,blindComparable:common.length > 0}, settings:{delta,sustain,perGroup:count,clipSeconds:seconds,date}};
   }
@@ -2341,6 +2437,11 @@ body:has(.studio-sheet[open]) { overflow: hidden; }
       let speaker=cue.match(/<v(?:\.[^ >]+)*\s+([^>]+)>/i)?.[1] || "";
       let clean=cue.replace(/<[^>]*>/g,"").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&nbsp;/g," ").replace(/&amp;/g,"&").trim();
       let sourceLabel="";
+      // WebVTT voice tags and explicit speaker labels are supported.
+      const label=clean.match(/^((?:发言人|说话人|Speaker)\s*\d{1,3})\s*[:：]\s*(.+)$/i);
+      if(!speaker && label && !/^AllDayRec-/i.test(filename)) {
+        speaker=label[1]; clean=label[2];
+      }
       if (!speaker && /^AllDayRec-.*\.srt$/i.test(filename)) {
         const prefix=clean.match(/^(?:\[((?:设备|Device)\s+\d+)\]\s*)?([^:：]{1,80})[:：]\s*(.+)$/i);
         if (prefix) {
@@ -2542,12 +2643,21 @@ body:has(.studio-sheet[open]) { overflow: hidden; }
   async function durationOf(url) {
     return await new Promise((resolve,reject)=>{
       const audio=new Audio();
-      const finish=(fn,value)=>{clearTimeout(timer);audio.onloadedmetadata=null;audio.onerror=null;
-        audio.removeAttribute("src");audio.load();fn(value);};
-      const timer=setTimeout(()=>finish(reject,new Error("读取音频时长超时，请选 WAV 或 MP3 再试。")),12000);
+      const finish=(fn,value)=>{
+        clearTimeout(timer);audio.onloadedmetadata=audio.ondurationchange=audio.onerror=null;
+        audio.removeAttribute("src");audio.load();fn(value);
+      };
+      const timer=setTimeout(()=>finish(reject,new Error("读取音频时长超时，请选 WAV 或 MP3 再试。")),20000);
       audio.preload="metadata";
-      audio.onloadedmetadata=()=>Number.isFinite(audio.duration) && audio.duration>0 ? finish(resolve,audio.duration)
-        : finish(reject,new Error("音频时长无法读取，请转为 WAV 或 MP3。"));
+      audio.onloadedmetadata=()=>{
+        if(Number.isFinite(audio.duration) && audio.duration>0) return finish(resolve,audio.duration);
+        // MediaRecorder streams (notably Chromium WebM) may omit Duration.
+        // Seek beyond the end once so the browser reads the last timestamp.
+        audio.ondurationchange=()=>{
+          if(Number.isFinite(audio.duration) && audio.duration>0) finish(resolve,audio.duration);
+        };
+        try{audio.currentTime=1e9;}catch{finish(reject,new Error("音频时长无法读取，请转为 WAV 或 MP3。"));}
+      };
       audio.onerror=()=>finish(reject,new Error("此浏览器无法解码音频，请选可播放的 WAV、MP3、M4A 或 OGG。"));
       audio.src=url;
     });
@@ -2752,7 +2862,8 @@ body:has(.studio-sheet[open]) { overflow: hidden; }
     if(t<0 && rel<0 || score<0)throw Error("需要 timestamp,stress 两列表头，或 elapsed_seconds,stress。心率 BPM 文件请加入心率导入栏。");
     const minCol=col("scale_min","量表下限"),maxCol=col("scale_max","量表上限"),sourceCol=col("source","来源"),unitCol=col("unit","单位");
     const qualityCol=col("quality","status","质量"),zoneCol=col("timezone","时区");
-    const scales=new Set(),units=new Set(),sources=new Set(),points=[];
+    const precisionCol=col("precision_seconds","窗口秒数");
+    const scales=new Set(),units=new Set(),sources=new Set(),points=[],ranges=[];
     let outside=0,invalid=0;
     const zone=data.sourceZone || (finite(data.utcOffsetMinutes)?(data.utcOffsetMinutes<0?"-":"+")+
       String(Math.floor(Math.abs(data.utcOffsetMinutes)/60)).padStart(2,"0")+":"+String(Math.abs(data.utcOffsetMinutes)%60).padStart(2,"0"):"Asia/Shanghai");
@@ -2773,14 +2884,25 @@ body:has(.studio-sheet[open]) { overflow: hidden; }
       if(val!==null&&!flagged&&(!finite(val)||val<low||val>high))throw Error("第 "+(idx+2)+" 行的压力值超出所声明量程 "+low+"–"+high+"，请核对设备标度。");
       const valid=val!==null&&!flagged;
       if(!valid)invalid++;
-      if(second<0||second>data.duration){outside++;continue;}
+      // Window scores are kept as intervals, even when shorter than a minute.
+      // Sampling cadence alone does not reveal a device's averaging window.
+      const minuteOnly=!(rel>=0 && row[rel]!=="") &&
+        /[ T]\d{1,2}:\d{2}(?:\s*(?:Z|[+-]\d{2}:?\d{2}))?$/i.test(row[t]);
+      const width = Number(row[precisionCol] || (minuteOnly?60:0));
+      if(!finite(width) || width<0 || !finite(second+width)) throw Error("第 "+(idx+2)+" 行窗口秒数无效。");
+      if(width>0) {
+        if(second>=data.duration || second+width<=0) {outside++;continue;}
+        if(valid) ranges.push({start:second,end:second+width,min:val,max:val,precisionSeconds:width});
+        continue;
+      }
+      if(second<0||second>=data.duration){outside++;continue;}
       points.push({t:second,value:valid?val:null,valid});
     }
     if(!rows.length)throw Error("压力 CSV 中没有数据行。");
     if(scales.size!==1||units.size>1||sources.size>1)throw Error("文件混有不同量程、单位或来源，请按同一设备及标度分别导入。");
     const [scaleMin,scaleMax]=JSON.parse([...scales][0]);
     return {scaleMin,scaleMax,source:[...sources][0]||options.source||"本地压力 CSV",unit:[...units][0]||options.unit||"分",
-      synthetic:false,points,ranges:[],maxGapSeconds:options.maxGapSeconds,
+      synthetic:false,points,ranges,maxGapSeconds:options.maxGapSeconds,
       importStats:{rows:rows.length,outside,invalid}};
   }
   async function importCsv(file,data,options={}) {
@@ -3570,7 +3692,7 @@ globalThis.MemorySampleDay = [
     };
     render(state);
   }
-  root.MemoryPressureView={mount,unmount};
+  root.MemoryPressureView={mount,unmount,pause:stop};
 })(globalThis);
 
 </script><script>
@@ -3671,7 +3793,7 @@ globalThis.MemorySampleDay = [
     a.onended=()=>{if(active())halt();};
     a.onloadedmetadata=async()=>{
       if(!active())return;
-      if(!Number.isFinite(a.duration) || clip.start>=a.duration){fail("所选原句超出了音频范围。");return;}
+      if(Number.isNaN(a.duration) || clip.start>=a.duration){fail("所选原句超出了音频范围。");return;}
       try{
         const resume=live.resume.get(button);
         a.currentTime=resume>=clip.start && resume<clip.end ? resume : Math.max(0,clip.start);
@@ -3775,6 +3897,9 @@ globalThis.MemorySampleDay = [
     cards.forEach((card,i)=>{
       const peaks=card.points.filter(p=>Number.isFinite(p.t)&&p.t>=lo&&p.t<=hi);
       const mark=(x,y)=>`<rect class="score-label-bg" x="${x-10}" y="${Math.max(0,y-22)}" width="20" height="15" rx="5"/><text x="${x}" y="${Math.max(0,y-22)+11}" text-anchor="middle">${num(i+1)}</text>`;
+      // One declared window can cover several sentences. Never draw overlapping
+      // numbered peaks that imply different readings for those sentences.
+      if (!peaks.length && card.windows?.length && !data.pressure?.originalImage) return;
       layers.push(`<g ${markerAttrs(card,i)}>`);
       if(!peaks.length){
         for(const w of card.windows){
@@ -3790,8 +3915,8 @@ globalThis.MemorySampleDay = [
     });
     layers.push(`<line class="brief-cursor" data-brief-cursor x1="${plotLeft}" x2="${plotLeft}" y1="2" y2="63" opacity="0"/>`);
     return `<section class="score-panel"><div class="score-label"><h3>${coarse?"时段压力范围":"压力轨迹"}</h3><span>${score(signal.low)}–${score(signal.high)} ${esc(signal.unit)}</span></div>
-      <div class="brief-plot"><svg viewBox="0 0 400 65" role="group" aria-label="${coarse?'截图估读时段':'压力曲线'}，点编号回听原话" preserveAspectRatio="none">${layers.join("")}</svg></div>
-      <div class="brief-axis"><span>${coarse?stamp(data,lo).slice(0,5):position(0)}</span><span>点编号回听原话</span><span>${coarse?stamp(data,hi).slice(0,5):elapsed(hi-lo)}</span></div></section>`;
+      <div class="brief-plot"><svg viewBox="0 0 400 65" role="group" aria-label="${coarse?'压力读数覆盖时段，见下方原话':'压力曲线，点编号回听原话'}" preserveAspectRatio="none">${layers.join("")}</svg></div>
+      <div class="brief-axis"><span>${coarse?stamp(data,lo):position(0)}</span><span>${coarse?"按时段查看下方原话":"点编号回听原话"}</span><span>${coarse?stamp(data,hi):elapsed(hi-lo)}</span></div></section>`;
   }
   function waveform(values) {
     if(!Array.isArray(values)||!values.length)return "";
@@ -3863,7 +3988,7 @@ globalThis.MemorySampleDay = [
     });
     const windows=(c.windows||[]).map(w=>Number.isFinite(w.peakValue)&&Number.isFinite(w.centerTime)
       ?`${w.displayTime||stamp(data,w.centerTime).slice(0,5)} 左右 · 约 ${score(w.peakValue)} ${w.unit||"分"}`
-      :`${stamp(data,w.start).slice(0,5)}–${stamp(data,w.end).slice(0,5)} · 约 ${score(w.min)}–${score(w.max)} ${w.unit||"分"}`);
+      :`${stamp(data,w.start)}–${stamp(data,w.end)} · ${w.min===w.max?score(w.min):"约 "+score(w.min)+"–"+score(w.max)} ${w.unit||"分"}`);
     return [...points,...windows].join(" / ");
   }
   function timeMeta(data,group,c){
@@ -3895,7 +4020,7 @@ globalThis.MemorySampleDay = [
     const mediaCount=all.filter(c=>c.playable).length;
     const hasConfirmedPeak=cards.some(c=>c.points.some(p=>p.kind==="peak" && p.precisionSeconds<60));
     const sectionTitle=coarse?"高值时段原话":hasConfirmedPeak?"高点原话":"读数对应的原话";
-    const note=coarse?'<p class="brief-caution">每句取自相应高值时窗。</p>':"";
+    const note=coarse?'<p class="brief-caution">读数覆盖整个时段。以下按原话内容选句，同一窗口内的句子共用一个读数。</p>':"";
     const firstRows=cards.map(row).join("");
     const additional=extra.length?`<details class="brief-extra">
       <summary>其他关联片段 · ${extra.length}</summary>
@@ -3926,12 +4051,23 @@ globalThis.MemorySampleDay = [
       const ordered=[...groups].sort((a,b)=>Number(b.id===report.preferredGroupId)-Number(a.id===report.preferredGroupId)||a.start-b.start);
       const unmatched=report.unmatched||[];
       let msg="";
-      if(!ordered.length)msg='<section class="brief-empty"><h2>暂时没有能配上原话的高点</h2><p>可以先按录音时间读转写，也可以补充同期压力记录。</p><button class="secondary" data-go="day">查看全天转写</button></section>';
-      const unlinked=unmatched.filter(s=>!s.windows?.length && (s.kind==="point"||s.kind==="peak"||s.points?.length||Number.isFinite(s.value)));
-      const unmatchedInfo=unlinked.length?`<aside class="brief-unlinked"><h3>未配到原话的读数</h3><ul>${unlinked.map(item=>{const p=item.points?.[0]||item;return `<li>${Number.isFinite(p.t)?stamp(data,p.t).slice(0,p.precisionSeconds>=60?5:8):""}　${score(p.value)} ${esc(p.unit||state.signal.unit)}</li>`;}).join("")}</ul></aside>`:"";
+      if(!state.signal.points.length && !state.signal.ranges.length) {
+        msg='<section class="brief-empty"><h2>没有同期压力读数</h2><p>压力需要独立 CSV。心率仅用来找时段，活动均值只能提供背景。</p><button class="secondary" data-go="timeline">按录音回听</button></section>';
+      }else if(!ordered.length) {
+        const noText=!data.segments?.some(s=>!s.untranscribed && s.text?.trim());
+        msg=`<section class="brief-empty"><h2>${noText?"未提供字幕":"暂时没有能配上原话的高点"}</h2><p>${noText?"按读数附近的录音回听，补字幕后可定位原话。":"可按时间回听，或在完整曲线中核对时间与阈值。"}</p><button class="secondary" data-go="timeline">按录音回听</button></section>`;
+      }
+      const unlinked=unmatched.filter(s=>s.matched!=="ambiguous");
+      const unmatchedInfo=unlinked.length?`<aside class="brief-unlinked brief-sheet" data-record-start="0" data-record-end="${data.duration}"><h3>未配到字幕的读数</h3><ul>${unlinked.map(item=>{
+        const p=item.points?.[0]||item, w=item.windows?.[0];
+        const when=w?stamp(data,w.start)+"–"+stamp(data,w.end):stamp(data,p.t);
+        const label=when+" · "+score(w?.max??p.value)+" "+(p.unit||state.signal.unit);
+        const path=item.audio?state.registry.push({card:item,window:item.audio})-1:null;
+        return `<li>${esc(label)}${path==null?"":`<button class="brief-play" type="button" data-brief-play="${path}" aria-label="回听 ${esc(when)} 附近的录音" aria-pressed="false">${icon("play")}</button>`}</li>`;
+      }).join("")}</ul></aside>`:"";
       reader.innerHTML=ordered.map((g,i)=>renderGroup(state,g,i,ordered.length>1)).join("")+msg+unmatchedInfo;
       fillTracks(state);
-      if(!ordered.length && !unlinked.length)details.open=true;
+      if(!ordered.length && !unlinked.length && (state.signal.points.length || state.signal.ranges.length))details.open=true;
     }
     details.ontoggle=()=>{
       if(live!==state)return;
@@ -3988,7 +4124,7 @@ globalThis.MemorySampleDay = [
     host.onchange=e=>seek(e,true);
     draw();
   }
-  root.MemoryBriefView={mount,unmount,navIcon:icon};
+  root.MemoryBriefView={mount,unmount,navIcon:icon,pause:()=>halt(true)};
 })(globalThis);
 
 </script><script>
@@ -4245,10 +4381,11 @@ globalThis.MemorySampleDay = [
       window.removeEventListener("storage",storageEvent);
       mounts.delete(container);
     }
+    dispose.pause=stop;
     mounts.set(container,dispose); render();
     return dispose;
   }
-  host.MemoryDay={mount,unmount:container=>mounts.get(container)?.(),rowsFor,conversations,extracts};
+  host.MemoryDay={mount,pause:container=>mounts.get(container)?.pause(),unmount:container=>mounts.get(container)?.(),rowsFor,conversations,extracts};
   if(typeof module!=="undefined") module.exports=host.MemoryDay;
 })(globalThis);
 
@@ -4868,10 +5005,89 @@ inline(data,'audioWaveImage');inline(data.pressure,'originalImage');for(const r 
 for(const s of data.segments)if(s.audioUrl){if(!urls[s.audioUrl])throw Error('缺少片段音频');s.audioUrl=urls[s.audioUrl];}}})();
 </script>
 <script>
+// Describe the measurements present on this recording without deriving a stress score.
+(function (root, factory) {
+  const node = typeof module !== "undefined" && module.exports;
+  const api = factory(node ? require("./engine.js") : root.MemoryEngine,
+                      node ? require("./stress.js") : root.MemoryPressure);
+  root.MemoryReview = api;
+  if (node) module.exports = api;
+})(globalThis, function (engine, pressure) {
+  "use strict";
+  function channels(data, date = data.date) {
+    const midnight = (Date.parse(date + "T00:00:00+08:00") - data.startMs) / 1000;
+    const lo = Math.max(0, midnight), hi = Math.min(data.duration, midnight+86400);
+    const inside = t => t >= lo && t < hi;
+    const samples = engine.normalizeHeart(data.heart).filter(p => inside(p.t));
+    const stress = pressure.analyze(data, {date});
+    const scores = stress.points.length + stress.ranges.length;
+    const captions = data.segments.filter(s => !s.untranscribed && s.text?.trim() && s.end > lo && s.start < hi);
+    const largestGap = samples.reduce((max,p,i) => i ? Math.max(max, p.t-samples[i-1].t) : 0, 0);
+    return {samples, scores, captions, largestGap, lo, hi,
+      route: scores && stress.items.some(p => (p.max ?? p.value) >= stress.threshold)
+        ? "pressure" : samples.length ? "today" : scores ? "pressure" : "timeline"};
+  }
+  function context(data, segment, radius = 1) {
+    const rows = data.segments.filter(s => !s.untranscribed && s.text?.trim() &&
+      (s.recordingId || "") === (segment.recordingId || "")).slice().sort((a,b) => a.start-b.start);
+    const i = rows.findIndex(s => s.id === segment.id);
+    return i < 0 ? [] : rows.slice(Math.max(0,i-radius), i+radius+1);
+  }
+  // Twenty minutes, sampled every 5 seconds. The recording is a 46 s excerpt
+  // starting 11 minutes into this independent, entirely synthetic sensor file.
+  function sampleHeart() {
+    return Array.from({length:240}, (_,i) => {
+      const t = i*5-660;
+      return {t, bpm:(t>=0 && t<=120 ? 85 : 70) + [0,1,0,-1,0,2,0,-2][i%8]};
+    });
+  }
+  function note(data, active, result) {
+    const {samples, scores, largestGap} = active;
+    const messages = [...(data.warnings || [])];
+    if (!scores && data.pressure) messages.push("没有落在录音内的有效压力读数。请核对时区、时间与质量标记。");
+    if (!samples.length && data.heart?.length) messages.push("录音外有心率采样，录音内没有。请核对时间与时区。");
+    if (!samples.length && data.intervals?.length) messages.push("已读到活动或睡眠区间。区间均值无法还原逐点心率。");
+    if (largestGap > result.quality.maxGap) messages.push("录音内相邻心率采样最长相隔 " + Math.ceil(largestGap) + " 秒。超过 45 秒的空档会断开。");
+    if (samples.length && !result.moments.length && !result.rises.length) {
+      messages.push("未检出符合条件的心率时段。检查前 10 分钟的基线、连续采样和活动记录，或直接按时间回听。");
+    }
+    return [...new Set(messages)];
+  }
+  // Only read files explicitly selected by the owner. Never follow paths in a report.
+  async function readCapture(files) {
+    const audio=files.filter(f=>/\.(?:wav|m4a|ogg|mp3|webm|opus)$/i.test(f.name));
+    const reports=files.filter(f=>/\.json$/i.test(f.name));
+    const csv=files.filter(f=>/\.csv$/i.test(f.name));
+    if(audio.length!==1 || reports.length!==1 || csv.length>1 || reports[0].size>2*1024*1024) {
+      throw Error("一次请选择一份自测录音、一份检查报告和至多一份心率 CSV。");
+    }
+    let info;
+    try { info=JSON.parse(await reports[0].text()); } catch {throw Error("无法读取检查报告 JSON。");}
+    const start=Date.parse(info?.start);
+    if(!Number.isFinite(start)|| !/Z$/.test(info?.start) || !Number.isFinite(info?.duration) || info.duration<=0 ||
+       typeof info?.audio!=="string" || !["microphone","korvo"].includes(info?.capture)) {
+      throw Error("请选含原声文件名和 UTC 开始时间的自测检查报告。");
+    }
+    const sameName=(a,b)=>a.replace(/ \(\d+\)(?=\.[^.]+$)/,"")===b;
+    if(!sameName(audio[0].name,info.audio))throw Error("报告里的录音名与所选文件不一致。改名后请手动导入并核对开始时间。");
+    const expected="hr-"+info.audio.replace(/\.[^.]+$/,"")+".csv";
+    if(csv[0]&&!sameName(csv[0].name,expected))throw Error("心率表与报告的文件名不配套，请选择同一次下载的文件。");
+    return {audio:audio[0],csv:csv[0],localTime:new Date(start+8*3600000).toISOString().slice(0,23),
+      title:String(info.title||"同步采集").slice(0,120),
+      message:!csv.length&&info.heartRateSamples?"报告里有心率记录，本次未选 CSV。":"可补充字幕，再点「读取并打开记录」。"};
+  }
+  return {channels, context, sampleHeart, note,readCapture};
+});
+
+</script><script>
 (function application() {
   "use strict";
   const $ = (selector) => document.querySelector(selector);
   const E = window.MemoryEngine;
+  const review = window.MemoryReview;
+  // The same conversation can be reviewed with all three entry points.
+  if (window.MemoryBriefSample?.synthetic) window.MemoryBriefSample.heart = review.sampleHeart();
+  let active;
   const available = [
     ...(window.MemoryPressurePrivate || []),
     window.MemoryPersonal,
@@ -5036,6 +5252,7 @@ for(const s of data.segments)if(s.audioUrl){if(!urls[s.audioUrl])throw Error('�
   }
   function recalc() {
     result = E.analyze(data, { ...rules, date: day });
+    active = review.channels(data,day);
     focusId = (result.moments || [])[0] || daily()[0]?.id || null;
   }
   let boostBoardAudio = false;
@@ -5061,9 +5278,11 @@ for(const s of data.segments)if(s.audioUrl){if(!urls[s.audioUrl])throw Error('�
     if (page !== where) halt();
     page = where;
     const visit={route:where,source:data.id,date:day,entry:where==="day"?dayEntry:{}};
-    if (changeHash && location.hash !== "#" + where)
-      history.pushState(visit, "", "#" + where);
-    else history.replaceState(visit, "");
+    // An embedded single-file workspace has no address of its own.
+    if (location.protocol!=="about:") {
+      if (changeHash && location.hash !== "#" + where) history.pushState(visit,"","#"+where);
+      else history.replaceState(visit,"");
+    }
     render();
   }
   function stopButtons() {
@@ -5085,7 +5304,11 @@ for(const s of data.segments)if(s.audioUrl){if(!urls[s.audioUrl])throw Error('�
     stopAt = 0;
     stopButtons();
   }
+  document.addEventListener("play", e=>{
+    if(e.target.matches?.(".channels audio") && !player.paused)halt();
+  },true);
   function play(id, range) {
+    document.querySelector(".channels audio")?.pause();
     if (playerId === id && !player.paused) {
       halt();
       return;
@@ -5180,6 +5403,8 @@ for(const s of data.segments)if(s.audioUrl){if(!urls[s.audioUrl])throw Error('�
         (line ? " L" : "M") + X(p.t).toFixed(1) + " " + Y(p.bpm).toFixed(1);
     });
     if (line) parts.push(line);
+    const bands = result.rises.filter(r => r.end>c.lo && r.start<c.hi).map(r=>
+      `<rect x="${X(Math.max(c.lo,r.start))}" y="11" width="${X(Math.min(c.hi,r.end))-X(Math.max(c.lo,r.start))}" height="93" fill="#f6bd82" fill-opacity=".24"/>`).join("");
     const pointDots = c.pts
       .filter(
         (_, i) =>
@@ -5193,13 +5418,13 @@ for(const s of data.segments)if(s.audioUrl){if(!urls[s.audioUrl])throw Error('�
         (p) => `<circle cx="${X(p.t)}" cy="${Y(p.bpm)}" r="2" fill="#a8dfad"/>`,
       )
       .join("");
-    return `<svg class="chart" viewBox="0 0 740 134" role="img" aria-label="所选原话前后${mins}分钟的心率，空档断开"><g>${[c.floor, Math.round((c.floor + c.ceil) / 2), c.ceil].map((v) => `<path d="M44 ${Y(v)}H705" stroke="#406357" stroke-dasharray="3 5"/><text x="10" y="${Y(v) + 3}">${v}</text>`).join("")}<path d="M${X(c.center)} 11V104" stroke="#ffbc87" stroke-dasharray="3 4"/>${parts.map((p) => `<path d="${p}" stroke="#a8dfad" stroke-width="2.2" fill="none"/>`).join("")}${pointDots}${[c.lo, c.center, c.hi].map((t, i) => `<text x="${X(t)}" text-anchor="${["start", "middle", "end"][i]}" y="125">${clock(t).slice(0, 5)}</text>`).join("")}</g></svg>`;
+    return `<svg class="chart" viewBox="0 0 740 134" role="img" aria-label="所选原话前后${mins}分钟的心率，空档断开"><g>${bands}${[c.floor, Math.round((c.floor + c.ceil) / 2), c.ceil].map((v) => `<path d="M44 ${Y(v)}H705" stroke="#406357" stroke-dasharray="3 5"/><text x="10" y="${Y(v) + 3}">${v}</text>`).join("")}<path d="M${X(c.center)} 11V104" stroke="#ffbc87" stroke-dasharray="3 4"/>${parts.map((p) => `<path d="${p}" stroke="#a8dfad" stroke-width="2.2" fill="none"/>`).join("")}${pointDots}${[c.lo, c.center, c.hi].map((t, i) => `<text x="${X(t)}" text-anchor="${["start", "middle", "end"][i]}" y="125">${clock(t).slice(0, 5)}</text>`).join("")}</g></svg>`;
   }
   function chartPanel(s) {
     if (!s) return "";
     if (!data.heart.length)
       return `<section class="paper"><p class="eyebrow">同期身体记录</p><h2>暂无逐时心率</h2><p class="hint">${data.kind === "board" ? "这两次双麦台架只采集声音。" : data.intervals.length ? "已有区间记录可用于状态筛选。区间汇总无法画出一句话前后的心率曲线。" : "可在导入时加入有时间戳的 BPM 采样。"}</p></section>`;
-    return `<section class="chartbox"><header><div><p class="overline">同期身体记录</p><h2>${clock(s.start).slice(0, 5)} 附近的心率</h2></div><button class="tiny" data-action="window">前后 ${chartMinutes} 分钟 ▾</button></header>${chart(s)}<div class="chart-legend"><span><i></i>腕表采样 · BPM</span><span><i></i>原话时刻</span></div></section>`;
+    return `<section class="chartbox"><header><div><p class="overline">同期身体记录</p><h2>${clock(s.start).slice(0, 5)} 附近的心率</h2></div><button class="tiny" data-action="window">前后 ${chartMinutes} 分钟 ▾</button></header>${chart(s)}<div class="chart-legend"><span><i></i>心率采样 · BPM</span><span><i></i>所选片段中点</span>${result.rises.length?"<span>浅色带 · 持续升高时段</span>":""}</div></section>`;
   }
   function stateTags(id) {
     return (result.byId[id]?.stateKeys || [])
@@ -5213,16 +5438,49 @@ for(const s of data.segments)if(s.audioUrl){if(!urls[s.audioUrl])throw Error('�
     if (!s) return "";
     const info = result.byId[s.id] || {},
       marked = saveSet[data.id + "|" + s.id];
-    return `<section class="paper detail"><p class="eyebrow">所选片段</p><h2>${clock(s.start)} <span class="subtle">· ${x(s.speaker || "发言人待确认")}</span></h2><p class="quote">${x(s.text)}</p><p class="hint">${x(info.reason || "可按时间和原声核对。")}</p><div class="tags">${stateTags(s.id)}</div><div class="actions"><button class="primary" data-play="${x(s.id)}" ${s.audioUrl || data.audioUrl ? "" : "disabled"}>▶ 回听原声</button><button class="secondary ${marked ? "on" : ""}" data-action="save">${marked ? "已收藏 ✓" : "收藏"}</button>${s.untranscribed || data.kind === "board" ? "" : '<button class="outline" data-action="card">导出原句摘录卡</button>'}</div></section>`;
+    return `<section class="paper detail"><p class="eyebrow">所选片段</p><h2>${clock(s.start)} <span class="subtle">· ${x(s.speaker || "发言人待确认")}</span></h2><p class="quote">${x(s.text)}</p><p class="hint">${x(info.reason || "可按时间和原声核对。")}</p><div class="tags">${stateTags(s.id)}</div><div class="actions"><button class="primary" data-play="${x(s.id)}" ${s.audioUrl || data.audioUrl ? "" : "disabled"}>▶ 回听原声</button><button class="secondary ${marked ? "on" : ""}" data-action="save">${marked ? "已收藏 ✓" : "收藏"}</button>${s.untranscribed || data.kind === "board" ? "" : '<button class="outline" data-action="card">导出原句摘录卡</button>'}${!s.untranscribed && page==="timeline"?`<button class="secondary" data-read="${x(s.id)}">查看转写与待办</button>`:""}</div></section>`;
   }
   function rulesBox() {
     return `<section class="paper"><div class="rowhead"><h2>挑选依据</h2><button class="tiny" data-action="rules">调整规则</button></div><p class="hint">与此前 10 分钟的个人心率中位数比较，上升至少 ${rules.delta} BPM 并持续 ${rules.sustain} 秒。与已知运动、步行重合的候选会被排除。</p><p class="hint">${x(result.quality.message)}</p></section>`;
   }
+  function channelBar() {
+    const choices = [["timeline","按录音"],["today","心率时段"],["pressure","压力读数"]];
+    const notes = review.note(data,active,result);
+    const info = [active.captions.length ? active.captions.length+" 句字幕" : "无字幕",
+      active.samples.length ? active.samples.length+" 个同期心率点" : "无同期心率",
+      active.scores ? active.scores+" 条独立压力记录" : "无独立压力记录"];
+    return `<section class="channels" aria-label="这段录音的回听方式">
+      <div class="channel-options">${choices.map(([key,label])=>`<button data-go="${key}" ${page===key ? 'aria-current="page"' : ""}>${label}</button>`).join("")}</div>
+      <p>${x(info.join(" · "))}</p>${notes.map(m=>`<p class="channel-note">${x(m)}</p>`).join("")}
+      ${page==="timeline" && !active.captions.length && data.audioUrl ? `<audio controls preload="metadata" aria-label="整段录音" src="${x(data.audioUrl)}"></audio><p>拖动进度条回听。加字幕后可检索原话。</p>` : ""}
+    </section>`;
+  }
+  function adjacent(s) {
+    if(!s || s.untranscribed) return "";
+    const rows=review.context(data,s);
+    return `<section class="paper adjacent"><h2>回听上下文</h2>
+      ${rows.map(r=>`<div class="near-line ${s.id===r.id?"is-focus":""}"><div><small>${clock(r.start)} · ${x(r.speaker || "说话人待确认")}${s.id===r.id ? " · 所选句" : ""}</small>
+      <p>${x(r.text)}</p></div><button class="circle" data-play="${x(r.id)}" ${r.audioUrl||data.audioUrl?"":"disabled"}>▶</button></div>`).join("")}
+      <button class="secondary" data-read="${x(s.id)}">打开转写，核对待办 →</button></section>`;
+  }
   function today() {
     markViewed();
-    const s = seg(focusId),
-      mom = result.moments.map(seg).filter(Boolean);
-    return `<div class="board"><div>${chartPanel(s)}<div class="section-head"><h2>今日候选 <span class="subtle">${mom.length} 段</span></h2><button class="tiny" data-go="timeline">全部片段 →</button></div>${mom.length ? mom.map(row).join("") : `<section class="blank"><h2>今天暂无符合规则的片段</h2><p class="hint">${x(result.quality.message)}</p><button class="secondary" data-go="timeline">按原话或活动回看 →</button></section>`}</div><aside class="side">${detail(s)}${rulesBox()}<section class="paper"><h2>比较入选片段</h2><p class="hint">听同一场记录里的候选，逐段判断是否值得回来再听。</p><button class="secondary" data-go="blind">进入盲评 →</button></section></aside></div>`;
+    const s = seg(focusId), mom = result.moments.map(seg).filter(Boolean);
+    const selected = mom.map(r=>{
+      const rise = result.byId[r.id].rise;
+      const timing = `${clock(rise.start)}–${clock(rise.end)} · ${Math.round(rise.base)} → ${Math.round(rise.base+rise.amount)} BPM`;
+      return `<div class="rise-choice"><p>${timing}</p>${row(r)}</div>`;
+    });
+    const raw = !mom.length && data.audioUrl && active.samples.length && result.rises.length
+      ? result.rises.slice(0,12).map(r => `<div class="raw-window"><strong>${clock(r.start)}–${clock(r.end)} · ${Math.round(r.base)} → ${Math.round(r.base+r.amount)} BPM</strong>
+          <button class="secondary" data-hear-at="${Math.max(active.lo,r.start)}">从 ${clock(Math.max(active.lo,r.start))} 回听附近录音</button></div>`).join("") : "";
+    const explain = mom.length ? "每个时段选一句与其重叠的原话。提问、承诺等线索会影响排序。心率无法说明是哪句话引起了变化。" :
+      raw ? "发现持续升高的时段。没有匹配到字幕，可直接听该时段的前 15 秒。" :
+      active.samples.length ? "采样点已画在曲线上。仍可按时间回听，也可以补充字幕。" : "导入带时间戳的 BPM 采样，才能在此查看心率。";
+    return `<div class="board"><div>${chartPanel(s)}
+      <div class="section-head"><h2>${raw ? "心率上扬 · "+result.rises.length+" 个时段" : "同期原话 · "+mom.length+" 条候选"}</h2><button class="tiny" data-go="timeline">全部片段 →</button></div>
+      <p class="hint">${explain}</p>${selected.join("") || `<section class="blank">${raw}<button class="secondary" data-go="timeline">按录音回听 →</button></section>`}
+      ${adjacent(s)}</div><aside class="side">${detail(s)}${rulesBox()}<section class="paper"><h2>比较入选片段</h2><p class="hint">听同一场记录里的候选，逐段判断是否值得回来再听。</p><button class="secondary" data-go="blind">进入盲评 →</button></section></aside></div>`;
   }
   function listRows() {
     const term = search.trim().toLowerCase();
@@ -5243,7 +5501,7 @@ for(const s of data.segments)if(s.audioUrl){if(!urls[s.audioUrl])throw Error('�
     const hits = items
       .map(
         (s) =>
-          `<button class="tick ${s.id === focusId ? "active" : ""}" data-jump="${x(s.id)}" style="left:${Math.min(98, Math.max(2, (s.start / len) * 100)).toFixed(2)}%" aria-label="定位 ${clock(s.start)}" title="${clock(s.start)}"></button>`,
+          `<span aria-hidden="true" class="tick ${s.id === focusId ? "active" : ""}" style="left:${Math.min(98, Math.max(2, (s.start / len) * 100)).toFixed(2)}%"></span>`,
       )
       .join("");
     const bars = active
@@ -5253,7 +5511,7 @@ for(const s of data.segments)if(s.audioUrl){if(!urls[s.audioUrl])throw Error('�
       )
       .join("");
     const isBoard = data.kind === "board";
-    return `<section class="overview"><div class="rowhead"><div><p class="overline">${isBoard ? "双麦实录" : "原声时间轴"}</p><h2>${x(data.title)}</h2></div><span class="chip">${items.length} 段</span></div><div class="rail" aria-label="点击时间刻度定位原声">${bars}${hits}</div><div class="rail-times"><span>${clock(0)}</span><span>${clock(len)}</span></div>${isBoard ? `<p class="hint">${x(data.textBasis || "板端 WAV 经 USB 回读，时间以主机收到开始标记为准。")}</p><button class="tiny" data-action="fullAudio">▶ 听完整台架录音 · ${len} 秒</button> ${data.boostUrl ? '<button class="tiny" data-action="boostBoard" aria-pressed="' + boostBoardAudio + '">' + (boostBoardAudio ? '回听增益 +24 dB · 还原' : '原始音量 · 增强回听 +24 dB') + '</button>' : ''}` : `<p class="hint">${active.length ? "绿色区间为已记录活动或睡眠。" : ""}点时间刻度可定位到对应原声。</p>`}</section>`;
+    return `<section class="overview"><div class="rowhead"><div><p class="overline">${isBoard ? "双麦实录" : "原声时间轴"}</p><h2>${x(data.title)}</h2></div><span class="chip">${items.length} 段</span></div><div class="rail">${bars}${hits}${items.length?`<input type="range" min="0" max="${len}" step="any" id="cueSeek" aria-label="按时间定位原话" value="${seg(focusId)?.start??0}" aria-valuetext="${clock(seg(focusId)?.start??0)}">`:""}</div><div class="rail-times"><span>${clock(0)}</span><span>${clock(len)}</span></div>${isBoard ? `<p class="hint">${x(data.textBasis || "板端 WAV 经 USB 回读，时间以主机收到开始标记为准。")}</p><button class="tiny" data-action="fullAudio">▶ 听完整台架录音 · ${len} 秒</button> ${data.boostUrl ? '<button class="tiny" data-action="boostBoard" aria-pressed="' + boostBoardAudio + '">' + (boostBoardAudio ? '回听增益 +24 dB · 还原' : '原始音量 · 增强回听 +24 dB') + '</button>' : ''}` : `<p class="hint">${active.length ? "绿色区间为已记录活动或睡眠。" : ""}点时间刻度可定位到对应原声。</p>`}</section>`;
   }
   function timeline() {
     const rows = listRows();
@@ -5295,12 +5553,49 @@ function cumulative(){
     return `<section class="paper blind-box"><p class="eyebrow">本轮已评完</p><h2>被你标为「值得回看」的片段</h2><div class="grid3 spaced">${stats}</div><p class="hint">分母为该方法入选数，重合片段的同一票分别计入相应方法。</p><hr>${cumulative()}<hr>${queue.map((b) => `<p><strong>${votes[b.id] ? "✓" : "–"} ${x(seg(b.id).text)}</strong><br><span class="subtle">${b.groups.map((g) => groups[g]).join(" / ")}</span></p>`).join("")}<label class="field">你原本想回看、却漏掉了什么？<textarea id="miss" rows="2" placeholder="可留空">${x(misses[key()] || "")}</textarea></label><div class="actions spaced"><button class="primary" data-action="csv">导出累计评分 CSV</button><button class="tiny" data-action="undoVote">撤回上一票</button></div></section>`;
   }
   function importPage() {
-    return `<section class="paper"><h2>导入一场记录</h2><p class="hint">文件仅在此浏览器页面读取。关闭后，再次选择原文件即可重开；同一记录的收藏和评分保存在本机浏览器。</p><form id="importForm" class="formgrid"><label class="field">记录名称<input name="title" placeholder="例如：下午的设计评审"></label><label class="field">录音开始时间（上海时间）<input type="datetime-local" name="start" step="1" required></label><label class="field">原声音频<input name="audio" type="file" accept="audio/*,.wav,.m4a,.mp3,.webm,.ogg,.opus" required></label><label class="field">字幕（可选）<input name="subtitles" type="file" accept=".vtt,.srt"></label><label class="field">身体数据（可选）<input name="heart" type="file" accept=".csv,.json,.zip,.xml"><small>逐点心率 CSV、WHOOP 导出、Apple 健康 export.xml。</small></label><label class="field">睡眠、步行或运动区间（可选）<input name="intervals" type="file" accept=".csv,.json"></label><div class="full"><label><input name="self" type="checkbox"> 我已核对，整场字幕均为我本人的话</label></div><div class="actions full"><button class="primary" type="submit">读取并打开记录</button><button class="tiny" type="button" data-action="format">格式示例</button></div><div class="full hint" id="importMsg" role="status"></div></form></section>${window.MemoryExample ? "" : '<section class="paper spaced"><h2>本机资料库与采集</h2><p class="hint">历史资料库包括字幕校订、电脑录音、蓝牙心率与 USB 串口采集入口。长期保存请在 tools/local-library 中运行 start.cmd。</p><a class="studyLink" href="tools/local-library/app/index.html">打开会议回顾工具 →</a></section>'}`;
+    return `<section class="paper"><h2>选录音，填开始时间</h2><p class="hint">选录音即可试听，填开始时间可对齐数据。加 SRT 或 VTT 可搜原话、核对待办。录音和字幕只在本机读取，刷新后需要重选。收藏与评分留在浏览器。</p>
+    <div class="trial-strip"><strong>先试合成样例</strong><button type="button" data-trial="timeline">搜原话</button><button type="button" data-trial="today">看心率时段</button><button type="button" data-trial="pressure">听压力高点</button></div><form id="importForm" class="formgrid"><label class="field">录音开始时间（上海时间）<input type="datetime-local" name="start" step="0.001" required></label><label class="field">原声音频<input name="audio" type="file" accept="audio/*,.wav,.m4a,.mp3,.webm,.ogg,.opus" required></label><label class="field">记录名称（可选）<input name="title" placeholder="默认使用录音文件名"></label><label class="field">字幕（可选）<input name="subtitles" type="file" accept=".vtt,.srt"></label><label class="field">心率或活动数据（可选）<input name="heart" type="file" accept=".csv,.json,.zip,.xml"><small>逐点 BPM CSV 或 Apple 健康 export.xml。WHOOP 活动均值只标活动区间。</small></label><label class="field">睡眠、步行或运动区间（可选）<input name="intervals" type="file" accept=".csv,.json"></label><div class="full"><label><input name="self" type="checkbox"> 我已核对，整场字幕均为我本人的话</label></div><div class="actions full"><button class="primary" type="submit">读取并打开记录</button><button class="tiny" type="button" data-action="format">格式示例</button></div><div class="full hint" id="importMsg" role="status"></div></form></section>${window.MemoryExample ? "" : '<section class="paper spaced"><h2>本机资料库与采集</h2><p class="hint">历史资料库包括字幕校订、电脑录音、蓝牙心率与 USB 串口采集入口。长期保存请在 tools/local-library 中运行 start.cmd。</p><a class="studyLink" href="tools/local-library/app/index.html">打开会议回顾工具 →</a></section>'}`;
   }
   function attachImportOptions() {
     const form = $("#importForm");
     const target = form.querySelector(".full");
-    target.insertAdjacentHTML("beforebegin", '<label class="field">设备压力评分（可选）<input name="pressure" type="file" accept=".csv"><small>带时区的时间和设备评分，例如 timestamp,stress。</small></label><label class="field">压力表的满分<select name="stressScale"><option value="3">3 分</option><option value="100">100 分</option></select></label>');
+    form.insertAdjacentHTML("beforebegin", '<details class="batch-take"><summary>从真机自测导入</summary><p>一起选择本次下载的录音、检查报告 JSON 和心率 CSV（可选）。先自动填入时间和文件，确认后再打开。</p><input type="file" aria-label="选择自测文件" id="takeFiles" multiple accept="audio/*,.webm,.m4a,.wav,.ogg,.mp3,.csv,.json"><p id="batchNote" role="status"></p></details>');
+    const own=form.elements.audio;
+    const sendButton=form.querySelector('[type="submit"]');
+    const currentSelection=()=>page==="import" && form.isConnected && !sendButton.disabled;
+    const audition=document.createElement("audio");
+    audition.hidden=true; audition.controls=true; audition.preload="metadata";
+    audition.setAttribute("aria-label","试听所选录音");
+    own.closest(".field").append(audition);
+    own.onchange=()=>{
+      if(audition.src)URL.revokeObjectURL(audition.src);
+      const file=own.files[0];audition.hidden=!file;
+      if(file)audition.src=URL.createObjectURL(file);else audition.removeAttribute("src");
+    };
+    target.insertAdjacentHTML("beforebegin", '<label class="field">设备压力评分（可选）<input name="pressure" type="file" accept=".csv"><small>单独的 timestamp,stress 表。区间值加 precision_seconds 列并填持续秒数，时间为区间起点。</small></label><label class="field">压力表的满分<select name="stressScale"><option value="3">3 分</option><option value="100">100 分</option></select></label>');
+    $("#takeFiles").onchange=async e=>{
+      const note=$("#batchNote");
+      note.textContent="正在核对文件名和开始时间…";
+      try {
+        const prepared=await review.readCapture([...e.target.files]);
+        if(!currentSelection())return;
+        const v=form.elements;
+        const fill=(input,file)=>{
+          const transfer=new DataTransfer();
+          if(file)transfer.items.add(file);
+          input.files=transfer.files;
+          input.dispatchEvent(new Event("change"));
+        };
+        for(const input of [v.pressure,v.intervals,v.subtitles])fill(input,null);
+        fill(v.audio,prepared.audio);
+        fill(v.heart,prepared.csv);
+        v.start.value=prepared.localTime;
+        v.title.value=prepared.title;
+        v.self.checked=false;
+        note.textContent="已填入上海时间 "+prepared.localTime.replace("T"," ")+"。"+prepared.message;
+        $("#importMsg").textContent="";
+      }catch(err){note.textContent=err.message || "请分别选择录音和心率表。";}
+    };
     target.insertAdjacentHTML("beforebegin", '<div id="localASR" class="full hint"></div>');
     const asr = form.querySelector("#localASR");
     asr.textContent = "已有字幕可以直接导入。要从原声自动生成中文字幕，请在工程目录运行 python start_local.py，然后在本机页面导入音频。";
@@ -5336,15 +5631,18 @@ function cumulative(){
     const next=available.find(item=>item.id===id);
     if(!next)return;
     changeData(next);
-    if(!next.pressure || segmentId) {
+    if(segmentId || !next.pressure && !active.samples.length) {
       openDay("text",next,segmentId);
       return;
     }
-    go("pressure");
+    go(active.route);
     window.scrollTo(0,0);
     $("#heading").focus({preventScroll:true});
   }
   function render() {
+    const preview = document.querySelector("#importForm audio");
+    if(preview?.src){preview.pause();URL.revokeObjectURL(preview.src);}
+    document.querySelector(".channels audio")?.pause();
     document.body.dataset.page = page;
     const oldLife=document.getElementById("lifeMount");
     if(oldLife)window.MemoryLife?.unmount?.(oldLife);
@@ -5368,9 +5666,9 @@ function cumulative(){
           `<option value="${available.indexOf(a)}" ${(dateScope ? !!a.synthetic===!!data.synthetic : a===data) ? "selected" : ""}>${dateScope ? (a.synthetic ? "合成演示 · 全部录音" : "本机资料 · 全部录音") : x(a.title)}</option>`,
       )
       .join("");
-    const origin=data.synthetic
+    const origin=page==="import" ? "本机读取" : data.synthetic
       ? (data.pressure?.synthetic===false && page!=="day" ? "合成录音 · 导入压力" : "全合成演示")
-      : page==="day" ? "本机资料" : data.kind==="board" ? "ESP32 物理实录" : "本机真实记录";
+      : page==="day" ? "本机资料" : data.kind==="board" ? "ESP32 物理实录" : "本机导入";
     const sourceChip=$("#sourceChip");
     sourceChip.textContent=origin;
     sourceChip.dataset.origin=data.synthetic?"demo":"local";
@@ -5381,19 +5679,20 @@ function cumulative(){
     const possibleDays=E.days(data);
     $("#dateTag").innerHTML='<time datetime="'+x(day)+'">'+x(prettyDate)+'</time>'+(page!=="day" && possibleDays.length>1
       ? ' <select class="daypick" id="dayPick" aria-label="选择日期">'+possibleDays.map(d=>'<option '+(day===d?'selected':'')+'>'+x(d)+'</option>').join("")+'</select>':"");
-    $("#heading").textContent = page === "pressure" ? data.title : labels[page];
+    $("#heading").textContent = page === "pressure" ? data.title : page === "import" ? "用自己的录音" : labels[page];
+    $("#dateTag").hidden = page==="import";
     $("#subtitle").textContent = {
       pressure:"",
       life:"",
       day:"",
-      today:"心率变化较明显的同期原话",
+      today:data.title,
       timeline:data.title,
       blind:"将同一场的候选片段打乱后回听、打分。",
       import:"",
     }[page];
     const control=$("#dataset");
     const controlLabel=dateScope?"切换资料":"切换录音";
-    control.parentNode.toggleAttribute("hidden",dateScope && options.length===1);
+    control.parentNode.toggleAttribute("hidden",page==="import" || (dateScope && options.length===1));
     document.querySelector('label[for="dataset"]').textContent=controlLabel;
     control.setAttribute("aria-label",controlLabel+"，当前为"+control.options[control.selectedIndex]?.textContent);
     $("#view").innerHTML = {
@@ -5436,7 +5735,9 @@ function cumulative(){
       }});
     }
     if (page === "import") attachImportOptions();
-    if (data.warnings?.length && page !== "import") {
+    if (["pressure","today","timeline"].includes(page)) {
+      $("#view").insertAdjacentHTML("afterbegin", channelBar());
+    } else if (data.warnings?.length && page !== "import") {
       const warn = document.createElement("p");
       warn.className = "alert";
       warn.textContent = data.warnings.join(" ");
@@ -5562,7 +5863,7 @@ function cumulative(){
     ctx.fillStyle = "#ffffff";
     ctx.font = '600 23px "Microsoft YaHei", sans-serif';
     ctx.fillText("诚实的身体  /  原句摘录卡", 48, 45);
-    ctx.fillText(data.synthetic ? "合成示例" : "本机真实记录", 793, 45);
+    ctx.fillText(data.synthetic ? "合成示例" : "本机导入", 793, 45);
     ctx.fillStyle = "#3e6557";
     ctx.font = '21px "Microsoft YaHei", sans-serif';
     ctx.fillText(day + "  " + clock(s.start) + "  ·  上海时间", 50, 119);
@@ -5627,6 +5928,8 @@ function cumulative(){
     );
   }
   document.addEventListener("click", (e) => {
+    // Some mobile browsers send input and click without change on a track tap.
+    if(e.target.id==="cueSeek"){jumpToCue(nearestCue(Number(e.target.value)));return;}
     const b = e.target.closest("button");
     if (!b) return;
     if (b.hasAttribute("data-library-open")) {
@@ -5639,6 +5942,20 @@ function cumulative(){
     }
     if (b.hasAttribute("data-close")) {
       dlg.close();
+      return;
+    }
+    if (b.dataset.trial) {
+      changeData(window.MemoryBriefSample);
+      go(b.dataset.trial);
+      window.scrollTo(0,0);
+      $("#heading").focus({preventScroll:true});
+      return;
+    }
+    if (b.dataset.read) { openDay("text",data,b.dataset.read); return; }
+    if (b.dataset.hearAt !== undefined) {
+      const offset = Number(b.dataset.hearAt);
+      const first = daily()[0];
+      if (first && Number.isFinite(offset)) play(first.id, {start:offset,end:Math.min(data.duration,offset+15)});
       return;
     }
     if (b.dataset.go) {
@@ -5660,14 +5977,6 @@ function cumulative(){
     if (b.dataset.filter !== undefined) {
       halt();
       filter = b.dataset.filter;
-      render();
-      return;
-    }
-    if (b.dataset.jump) {
-      halt();
-      filter = "";
-      search = "";
-      focusId = b.dataset.jump;
       render();
       return;
     }
@@ -5753,7 +6062,35 @@ function cumulative(){
       } else window.open("examples/assistant.html", "_blank", "noopener");
     }
   });
+  function jumpToCue(s) {
+    if(!s)return;
+    halt();
+    filter=search="";
+    focusId=s.id;
+    render();
+    $("#cueSeek")?.focus({preventScroll:true});
+  }
+  document.addEventListener("keydown",e=>{
+    if(e.target.id!=="cueSeek")return;
+    const items=daily().sort((a,b)=>a.start-b.start);
+    const i=items.findIndex(s=>s.id===focusId);
+    const key={ArrowLeft:i-1,ArrowDown:i-1,ArrowRight:i+1,ArrowUp:i+1,Home:0,End:items.length-1}[e.key];
+    if(!Number.isInteger(key))return;
+    e.preventDefault();
+    jumpToCue(items[Math.max(0,Math.min(items.length-1,key))]);
+  });
+  function nearestCue(value) {
+    return daily().reduce((best,s)=>!best || Math.abs(s.start-value)<Math.abs(best.start-value)?s:best,null);
+  }
   document.addEventListener("input", (e) => {
+    if(e.target.id==="cueSeek"){
+      const s=nearestCue(Number(e.target.value));
+      if(s) {
+        e.target.setAttribute("aria-valuetext",clock(s.start));
+        const ticks=document.querySelectorAll(".rail .tick");
+        daily().forEach((item,i)=>ticks[i]?.classList.toggle("active",item.id===s.id));
+      }
+    }
     if (e.target.id === "search") {
       const pos = e.target.selectionStart;
       search = e.target.value;
@@ -5771,6 +6108,7 @@ function cumulative(){
     }
   });
   document.addEventListener("change", (e) => {
+    if(e.target.id==="cueSeek"){jumpToCue(nearestCue(Number(e.target.value)));return;}
     if (e.target.id === "dataset") {
       changeData(available[Number(e.target.value)]);
       const nextView = page === "import" || (page === "blind" && !result.blind.length) || (data.kind === "board" && !["pressure","day"].includes(page)) ? "timeline" : page;
@@ -5802,6 +6140,7 @@ function cumulative(){
       return;
     }
     if (f.id !== "importForm") return;
+    f.querySelector("audio")?.pause();
     const msg = $("#importMsg"),
       btn = f.querySelector('[type="submit"]');
     btn.disabled = true;
@@ -5834,11 +6173,18 @@ function cumulative(){
           throw error;
         }
       }
+      if(!f.isConnected) {
+        if(next.audioUrl?.startsWith("blob:")) URL.revokeObjectURL(next.audioUrl);
+        return;
+      }
       const prior = available.findIndex((s) => s.id === next.id);
+      if (prior >= 0 && available[prior].audioUrl?.startsWith("blob:")) URL.revokeObjectURL(available[prior].audioUrl);
       if (prior >= 0) available[prior] = next;
       else available.push(next);
       changeData(next);
-      go(next.pressure ? "pressure" : next.segments.some(s=>!s.untranscribed) ? "day" : "timeline");
+      go(active.route);
+      window.scrollTo(0,0);
+      $("#heading").focus({preventScroll:true});
       toast("已导入这场记录。");
     } catch (error) {
       msg.textContent = error.message || "文件读取失败。";
@@ -5872,6 +6218,22 @@ function cumulative(){
         e.clientY > r.bottom
       )
         dlg.close();
+    }
+  });
+  // The single-file preview embeds this workspace in a local frame.
+  // Only accept fixed navigation events from its direct parent. No files cross it.
+  if(parent!==window) window.addEventListener("message",e=>{
+    if(e.source!==parent)return;
+    if(e.data==="honest-body:pause"){
+      halt();
+      document.querySelectorAll("audio").forEach(a=>a.pause());
+      window.MemoryBriefView?.pause?.();
+      window.MemoryPressureView?.pause?.();
+      window.MemoryDay?.pause?.($("#dayMount"));
+    } else if(e.data==="honest-body:#import" || e.data==="honest-body:#life"){
+      const target=e.data.split("#")[1];
+      if(page!==target)go(target);
+      window.scrollTo(0,0);
     }
   });
   setupNavigation();
@@ -5913,7 +6275,7 @@ function cumulative(){
   }
   recalc();
   go(
-    location.hash.slice(1) || (data.synthetic ? "life" : "pressure"),
+    document.body.dataset.entry || location.hash.slice(1) || (data.synthetic ? "life" : "pressure"),
     false,
   );
 })();

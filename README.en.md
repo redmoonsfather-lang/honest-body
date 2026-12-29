@@ -2,17 +2,25 @@
 
 **[▶ Try the live demo](https://redmoonsfather-lang.github.io/honest-body/?lang=en)　·　[中文演示](https://redmoonsfather-lang.github.io/honest-body/?lang=zh)　·　[中文说明](README.md)**
 
-Tap a peak on a stress chart to hear what was said at that moment. Honest Body lines up meeting audio, transcripts and wearable data so you can replay the whole sentence.
+**Who promised a Friday retest?** Tap peak 3 or search for “Friday” to hear the sentence from the start at 33.43 seconds. No wearable, account or upload is required for this 46-second synthetic demo.
 
-[![Open the demo. The third peak is linked to the researcher’s offer to schedule a follow-up test.](docs/media/replay-preview.png)](https://redmoonsfather-lang.github.io/honest-body/?lang=en)
+[![Hear the promise in context](docs/media/replay-preview.png)](https://redmoonsfather-lang.github.io/honest-body/?lang=en)
 
-**Try peak 3.** The score peaks at 37.25 seconds. Playback starts at 33.43 seconds, so you hear “I'll book a follow-up for Friday” from the beginning. Tap **1** for the problem, **2** for the team's decision, or **Full transcript** to listen to the surrounding conversation.
+## Try your files
 
-The 46-second demo includes English and Mandarin audio, transcripts and controls. All voices and readings are synthetic. You can try it without an account, a wearable or a file upload. A timestamp can help you find a moment. It cannot tell you why a reading changed.
+[Import in the Chinese workspace](https://redmoonsfather-lang.github.io/honest-body/studio.html#import) · [Synthetic sample ZIP](docs/media/sample-kit.zip) · [Published releases](https://github.com/redmoonsfather-lang/honest-body/releases)
 
-## Explore a full day
+| Your data | What you can do |
+| --- | --- |
+| Audio | Listen or scrub. With SRT or VTT subtitles, search the conversation and confirm a task linked to its source. |
+| Timestamped heart rate | Plot BPM and review intervals of sustained elevation. With captions, inspect a suggested sentence and its neighbors. |
+| Independent stress scores | Replay audio near a reading. A declared measurement window can overlap multiple sentences. |
 
-[Open the full workspace in Chinese](https://redmoonsfather-lang.github.io/honest-body/studio.html#life) · [Download the offline HTML](https://github.com/redmoonsfather-lang/honest-body/releases/latest/download/honest-body.html) · [Download the release ZIP](https://github.com/redmoonsfather-lang/honest-body/releases/latest/download/honest-body.zip)
+The links above open the deployed version. To try this checkout, open `docs/index.html` or `docs/studio.html` locally. To import the example, unzip the kit, choose `meeting-en.mp3` and `meeting-en.srt` and set **December 5, 2026, 15:10:00 Shanghai time**. Try `heart.csv` or the independent `stress.csv`. The speech, captions and both signals are synthetic. Timing cannot identify a cause.
+
+## Follow a quote back to the recording
+
+[Open the Chinese day view](https://redmoonsfather-lang.github.io/honest-body/studio.html#life)
 
 1. Open **日内回看** (Day view). Scrub through the morning meeting at 08:45 and the usability review at 15:10. Times without a recording show a gap. The same view includes sleep, activity and heart rate.
 2. Select the 15:10 recording. Its three peaks lead to the missing back button, a design decision and a follow-up test.
@@ -20,20 +28,14 @@ The 46-second demo includes English and Mandarin audio, transcripts and controls
 
 [Phone view](docs/media/mobile-day.png) · [Desktop view](docs/media/desktop-day.png) · [Replay walkthrough](docs/media/peak-replay.gif)
 
-## Use your own recordings
+## What the measurements mean
 
-For personal files, open the full workspace locally. Choose **资料库 → 导入记录** (Library → Import), select your audio and set its start time and time zone. Add a transcript or device exports if you have them. The static workspace asks you to select local media again when reopened.
+- Apple Health `export.xml` imports timestamped heart rate and workouts, up to 64 MiB. Sleep stages are not merged into a whole night. WHOOP workout averages provide activity context only. [WHOOP documents BLE heart rate broadcasts and the API limit](https://developer.whoop.com/docs/developing/support/). The app never derives stress scores from BPM.
+- The default rule checks for at least 12 BPM above the prior ten-minute median for 120 seconds. Gaps over 45 seconds break continuity. Recorded workouts and walks are excluded. Wording can affect which overlapping line is suggested.
+- Use `honest-body-check.html` in the local build for an optional 20-minute microphone and Bluetooth test. Connect a broadcasting device and explicitly start recording with consent. Sit quietly for ten minutes and speak normally for the rest. Two optional tones help check the recording clock. Sensor latency remains unknown.
+- Download the recording, HR CSV and timing report before closing the portable check. In **导入 → 从真机自测导入** select these files together to fill the start time automatically. The workspace UI is Chinese. The static page asks for the original files again after a reload.
 
-| Source | Supported input |
-| --- | --- |
-| Speech | Recording with an optional SRT or VTT transcript. Use FFmpeg with whisper.cpp for local transcription. |
-| Heart rate and activity | Apple Health `export.xml`, compatible WHOOP exports and CSV files |
-| Stress | A separate CSV of timestamped device readings. Select the original scale. |
-| A day of recordings | A [day bundle](docs/整日导入.md), including an adapter for existing AllDayRec instances |
-
-These are file imports. Alignment depends on the sampling interval and device clocks. The workspace preserves interval averages and keeps heart rate separate from stress scores. The demo uses a synthetic 4 Hz stress trace to show how playback works.
-
-See the Chinese guides for [file formats and local transcription](docs/回听与导入.md) and [the local recording library](tools/local-library/README.md).
+[Import guide](docs/回听与导入.md) · [Day bundles](docs/整日导入.md) · [Local recording library](tools/local-library/README.md)
 
 ## Run locally
 
@@ -42,12 +44,14 @@ Extract the current repository ZIP and open `docs/index.html` for the bilingual 
 To build a standalone copy of the full workspace, use Python 3.11 or newer. The tests use Node.js 22 or newer.
 
 ```sh
-python build_offline.py review.html
+python build_offline.py docs/studio.html
+python tools/build_sample_kit.py
+python tools/build_preview.py trial
 node tests/engine.cjs
 node --test tests/*.test.cjs
 ```
 
-After changing the demo recordings, run `node tools/build_replay.cjs` with FFmpeg on your path to rebuild the public timeline, transcript links and waveforms.
+If you change the sample recordings or timeline logic, first run `node tools/build_replay.cjs` with FFmpeg on your path. Then run the commands above and keep both generated trial HTML files together.
 
 ## Hardware and credits
 
@@ -55,4 +59,4 @@ The optional [ESP32-S3-Korvo-2 tools](hardware/README.md) support a board with c
 
 阿伦 proposed using changes in physical readings to find spoken moments and designed the mobile summary, peak and quote interaction. The implementation and tests were developed with AI assistance. See [sample provenance](assets/README.md) and [credits and licensing](SOURCES.md). A project-wide software license has yet to be selected.
 
-[Share feedback](https://github.com/redmoonsfather-lang/honest-body/issues) on a quote you found useful or one the timeline missed.
+[Share feedback](https://github.com/redmoonsfather-lang/honest-body/issues) about missing steps or confusing messages. Keep personal recordings, transcripts and health data out of public issues.

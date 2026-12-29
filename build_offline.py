@@ -55,7 +55,7 @@ def embed(output, personal_dir=None, board_dir=None, pressure_dir=None):
         if name == "brief-view.css":
             css = css.replace('url("assets/record-cover.webp")', 'url("' + uri(ROOT/"assets"/"record-cover.webp") + '")')
         html = html.replace(f'<link rel="stylesheet" href="{name}">', "<style>"+css+"</style>")
-    for name in ("lib/engine.js", "lib/import.js", "lib/stress.js", "lib/sample.js", "lib/sample-day.js", "lib/briefing.js", "pressure-view.js", "brief-view.js", "day-view.js", "lib/life-sample.js", "life-view.js", "lib/day-bundle.js", "app.js"):
+    for name in ("lib/engine.js", "lib/import.js", "lib/stress.js", "lib/sample.js", "lib/sample-day.js", "lib/briefing.js", "pressure-view.js", "brief-view.js", "day-view.js", "lib/life-sample.js", "life-view.js", "lib/day-bundle.js", "lib/review.js", "app.js"):
         html = html.replace(f'<script src="{name}"></script>', "<script>\n" + read(ROOT/name).replace("</script", r"<\/script") + "\n</script>")
     audio = {f"assets/{p.name}": uri(p) for p in sorted((ROOT/"assets").glob("s*.mp3"))}
     audio.update({f"assets/{p.name}": uri(p) for p in sorted((ROOT/"assets").glob("day-*.mp3"))})

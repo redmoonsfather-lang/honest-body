@@ -2,6 +2,10 @@
   "use strict";
   const $ = (selector) => document.querySelector(selector);
   const E = window.MemoryEngine;
+  const review = window.MemoryReview;
+  // The same conversation can be reviewed with all three entry points.
+  if (window.MemoryBriefSample?.synthetic) window.MemoryBriefSample.heart = review.sampleHeart();
+  let active;
   const available = [
     ...(window.MemoryPressurePrivate || []),
     window.MemoryPersonal,
@@ -166,6 +170,7 @@
   }
   function recalc() {
     result = E.analyze(data, { ...rules, date: day });
+    active = review.channels(data,day);
     focusId = (result.moments || [])[0] || daily()[0]?.id || null;
   }
   let boostBoardAudio = false;
@@ -191,9 +196,11 @@
     if (page !== where) halt();
     page = where;
     const visit={route:where,source:data.id,date:day,entry:where==="day"?dayEntry:{}};
-    if (changeHash && location.hash !== "#" + where)
-      history.pushState(visit, "", "#" + where);
-    else history.replaceState(visit, "");
+    // An embedded single-file workspace has no address of its own.
+    if (location.protocol!=="about:") {
+      if (changeHash && location.hash !== "#" + where) history.pushState(visit,"","#"+where);
+      else history.replaceState(visit,"");
+    }
     render();
   }
   function stopButtons() {
@@ -215,7 +222,11 @@
     stopAt = 0;
     stopButtons();
   }
+  document.addEventListener("play", e=>{
+    if(e.target.matches?.(".channels audio") && !player.paused)halt();
+  },true);
   function play(id, range) {
+    document.querySelector(".channels audio")?.pause();
     if (playerId === id && !player.paused) {
       halt();
       return;
@@ -310,6 +321,8 @@
         (line ? " L" : "M") + X(p.t).toFixed(1) + " " + Y(p.bpm).toFixed(1);
     });
     if (line) parts.push(line);
+    const bands = result.rises.filter(r => r.end>c.lo && r.start<c.hi).map(r=>
+      `<rect x="${X(Math.max(c.lo,r.start))}" y="11" width="${X(Math.min(c.hi,r.end))-X(Math.max(c.lo,r.start))}" height="93" fill="#f6bd82" fill-opacity=".24"/>`).join("");
     const pointDots = c.pts
       .filter(
         (_, i) =>
@@ -323,13 +336,13 @@
         (p) => `<circle cx="${X(p.t)}" cy="${Y(p.bpm)}" r="2" fill="#a8dfad"/>`,
       )
       .join("");
-    return `<svg class="chart" viewBox="0 0 740 134" role="img" aria-label="所选原话前后${mins}分钟的心率，空档断开"><g>${[c.floor, Math.round((c.floor + c.ceil) / 2), c.ceil].map((v) => `<path d="M44 ${Y(v)}H705" stroke="#406357" stroke-dasharray="3 5"/><text x="10" y="${Y(v) + 3}">${v}</text>`).join("")}<path d="M${X(c.center)} 11V104" stroke="#ffbc87" stroke-dasharray="3 4"/>${parts.map((p) => `<path d="${p}" stroke="#a8dfad" stroke-width="2.2" fill="none"/>`).join("")}${pointDots}${[c.lo, c.center, c.hi].map((t, i) => `<text x="${X(t)}" text-anchor="${["start", "middle", "end"][i]}" y="125">${clock(t).slice(0, 5)}</text>`).join("")}</g></svg>`;
+    return `<svg class="chart" viewBox="0 0 740 134" role="img" aria-label="所选原话前后${mins}分钟的心率，空档断开"><g>${bands}${[c.floor, Math.round((c.floor + c.ceil) / 2), c.ceil].map((v) => `<path d="M44 ${Y(v)}H705" stroke="#406357" stroke-dasharray="3 5"/><text x="10" y="${Y(v) + 3}">${v}</text>`).join("")}<path d="M${X(c.center)} 11V104" stroke="#ffbc87" stroke-dasharray="3 4"/>${parts.map((p) => `<path d="${p}" stroke="#a8dfad" stroke-width="2.2" fill="none"/>`).join("")}${pointDots}${[c.lo, c.center, c.hi].map((t, i) => `<text x="${X(t)}" text-anchor="${["start", "middle", "end"][i]}" y="125">${clock(t).slice(0, 5)}</text>`).join("")}</g></svg>`;
   }
   function chartPanel(s) {
     if (!s) return "";
     if (!data.heart.length)
       return `<section class="paper"><p class="eyebrow">同期身体记录</p><h2>暂无逐时心率</h2><p class="hint">${data.kind === "board" ? "这两次双麦台架只采集声音。" : data.intervals.length ? "已有区间记录可用于状态筛选。区间汇总无法画出一句话前后的心率曲线。" : "可在导入时加入有时间戳的 BPM 采样。"}</p></section>`;
-    return `<section class="chartbox"><header><div><p class="overline">同期身体记录</p><h2>${clock(s.start).slice(0, 5)} 附近的心率</h2></div><button class="tiny" data-action="window">前后 ${chartMinutes} 分钟 ▾</button></header>${chart(s)}<div class="chart-legend"><span><i></i>腕表采样 · BPM</span><span><i></i>原话时刻</span></div></section>`;
+    return `<section class="chartbox"><header><div><p class="overline">同期身体记录</p><h2>${clock(s.start).slice(0, 5)} 附近的心率</h2></div><button class="tiny" data-action="window">前后 ${chartMinutes} 分钟 ▾</button></header>${chart(s)}<div class="chart-legend"><span><i></i>心率采样 · BPM</span><span><i></i>所选片段中点</span>${result.rises.length?"<span>浅色带 · 持续升高时段</span>":""}</div></section>`;
   }
   function stateTags(id) {
     return (result.byId[id]?.stateKeys || [])
@@ -343,16 +356,49 @@
     if (!s) return "";
     const info = result.byId[s.id] || {},
       marked = saveSet[data.id + "|" + s.id];
-    return `<section class="paper detail"><p class="eyebrow">所选片段</p><h2>${clock(s.start)} <span class="subtle">· ${x(s.speaker || "发言人待确认")}</span></h2><p class="quote">${x(s.text)}</p><p class="hint">${x(info.reason || "可按时间和原声核对。")}</p><div class="tags">${stateTags(s.id)}</div><div class="actions"><button class="primary" data-play="${x(s.id)}" ${s.audioUrl || data.audioUrl ? "" : "disabled"}>▶ 回听原声</button><button class="secondary ${marked ? "on" : ""}" data-action="save">${marked ? "已收藏 ✓" : "收藏"}</button>${s.untranscribed || data.kind === "board" ? "" : '<button class="outline" data-action="card">导出原句摘录卡</button>'}</div></section>`;
+    return `<section class="paper detail"><p class="eyebrow">所选片段</p><h2>${clock(s.start)} <span class="subtle">· ${x(s.speaker || "发言人待确认")}</span></h2><p class="quote">${x(s.text)}</p><p class="hint">${x(info.reason || "可按时间和原声核对。")}</p><div class="tags">${stateTags(s.id)}</div><div class="actions"><button class="primary" data-play="${x(s.id)}" ${s.audioUrl || data.audioUrl ? "" : "disabled"}>▶ 回听原声</button><button class="secondary ${marked ? "on" : ""}" data-action="save">${marked ? "已收藏 ✓" : "收藏"}</button>${s.untranscribed || data.kind === "board" ? "" : '<button class="outline" data-action="card">导出原句摘录卡</button>'}${!s.untranscribed && page==="timeline"?`<button class="secondary" data-read="${x(s.id)}">查看转写与待办</button>`:""}</div></section>`;
   }
   function rulesBox() {
     return `<section class="paper"><div class="rowhead"><h2>挑选依据</h2><button class="tiny" data-action="rules">调整规则</button></div><p class="hint">与此前 10 分钟的个人心率中位数比较，上升至少 ${rules.delta} BPM 并持续 ${rules.sustain} 秒。与已知运动、步行重合的候选会被排除。</p><p class="hint">${x(result.quality.message)}</p></section>`;
   }
+  function channelBar() {
+    const choices = [["timeline","按录音"],["today","心率时段"],["pressure","压力读数"]];
+    const notes = review.note(data,active,result);
+    const info = [active.captions.length ? active.captions.length+" 句字幕" : "无字幕",
+      active.samples.length ? active.samples.length+" 个同期心率点" : "无同期心率",
+      active.scores ? active.scores+" 条独立压力记录" : "无独立压力记录"];
+    return `<section class="channels" aria-label="这段录音的回听方式">
+      <div class="channel-options">${choices.map(([key,label])=>`<button data-go="${key}" ${page===key ? 'aria-current="page"' : ""}>${label}</button>`).join("")}</div>
+      <p>${x(info.join(" · "))}</p>${notes.map(m=>`<p class="channel-note">${x(m)}</p>`).join("")}
+      ${page==="timeline" && !active.captions.length && data.audioUrl ? `<audio controls preload="metadata" aria-label="整段录音" src="${x(data.audioUrl)}"></audio><p>拖动进度条回听。加字幕后可检索原话。</p>` : ""}
+    </section>`;
+  }
+  function adjacent(s) {
+    if(!s || s.untranscribed) return "";
+    const rows=review.context(data,s);
+    return `<section class="paper adjacent"><h2>回听上下文</h2>
+      ${rows.map(r=>`<div class="near-line ${s.id===r.id?"is-focus":""}"><div><small>${clock(r.start)} · ${x(r.speaker || "说话人待确认")}${s.id===r.id ? " · 所选句" : ""}</small>
+      <p>${x(r.text)}</p></div><button class="circle" data-play="${x(r.id)}" ${r.audioUrl||data.audioUrl?"":"disabled"}>▶</button></div>`).join("")}
+      <button class="secondary" data-read="${x(s.id)}">打开转写，核对待办 →</button></section>`;
+  }
   function today() {
     markViewed();
-    const s = seg(focusId),
-      mom = result.moments.map(seg).filter(Boolean);
-    return `<div class="board"><div>${chartPanel(s)}<div class="section-head"><h2>今日候选 <span class="subtle">${mom.length} 段</span></h2><button class="tiny" data-go="timeline">全部片段 →</button></div>${mom.length ? mom.map(row).join("") : `<section class="blank"><h2>今天暂无符合规则的片段</h2><p class="hint">${x(result.quality.message)}</p><button class="secondary" data-go="timeline">按原话或活动回看 →</button></section>`}</div><aside class="side">${detail(s)}${rulesBox()}<section class="paper"><h2>比较入选片段</h2><p class="hint">听同一场记录里的候选，逐段判断是否值得回来再听。</p><button class="secondary" data-go="blind">进入盲评 →</button></section></aside></div>`;
+    const s = seg(focusId), mom = result.moments.map(seg).filter(Boolean);
+    const selected = mom.map(r=>{
+      const rise = result.byId[r.id].rise;
+      const timing = `${clock(rise.start)}–${clock(rise.end)} · ${Math.round(rise.base)} → ${Math.round(rise.base+rise.amount)} BPM`;
+      return `<div class="rise-choice"><p>${timing}</p>${row(r)}</div>`;
+    });
+    const raw = !mom.length && data.audioUrl && active.samples.length && result.rises.length
+      ? result.rises.slice(0,12).map(r => `<div class="raw-window"><strong>${clock(r.start)}–${clock(r.end)} · ${Math.round(r.base)} → ${Math.round(r.base+r.amount)} BPM</strong>
+          <button class="secondary" data-hear-at="${Math.max(active.lo,r.start)}">从 ${clock(Math.max(active.lo,r.start))} 回听附近录音</button></div>`).join("") : "";
+    const explain = mom.length ? "每个时段选一句与其重叠的原话。提问、承诺等线索会影响排序。心率无法说明是哪句话引起了变化。" :
+      raw ? "发现持续升高的时段。没有匹配到字幕，可直接听该时段的前 15 秒。" :
+      active.samples.length ? "采样点已画在曲线上。仍可按时间回听，也可以补充字幕。" : "导入带时间戳的 BPM 采样，才能在此查看心率。";
+    return `<div class="board"><div>${chartPanel(s)}
+      <div class="section-head"><h2>${raw ? "心率上扬 · "+result.rises.length+" 个时段" : "同期原话 · "+mom.length+" 条候选"}</h2><button class="tiny" data-go="timeline">全部片段 →</button></div>
+      <p class="hint">${explain}</p>${selected.join("") || `<section class="blank">${raw}<button class="secondary" data-go="timeline">按录音回听 →</button></section>`}
+      ${adjacent(s)}</div><aside class="side">${detail(s)}${rulesBox()}<section class="paper"><h2>比较入选片段</h2><p class="hint">听同一场记录里的候选，逐段判断是否值得回来再听。</p><button class="secondary" data-go="blind">进入盲评 →</button></section></aside></div>`;
   }
   function listRows() {
     const term = search.trim().toLowerCase();
@@ -373,7 +419,7 @@
     const hits = items
       .map(
         (s) =>
-          `<button class="tick ${s.id === focusId ? "active" : ""}" data-jump="${x(s.id)}" style="left:${Math.min(98, Math.max(2, (s.start / len) * 100)).toFixed(2)}%" aria-label="定位 ${clock(s.start)}" title="${clock(s.start)}"></button>`,
+          `<span aria-hidden="true" class="tick ${s.id === focusId ? "active" : ""}" style="left:${Math.min(98, Math.max(2, (s.start / len) * 100)).toFixed(2)}%"></span>`,
       )
       .join("");
     const bars = active
@@ -383,7 +429,7 @@
       )
       .join("");
     const isBoard = data.kind === "board";
-    return `<section class="overview"><div class="rowhead"><div><p class="overline">${isBoard ? "双麦实录" : "原声时间轴"}</p><h2>${x(data.title)}</h2></div><span class="chip">${items.length} 段</span></div><div class="rail" aria-label="点击时间刻度定位原声">${bars}${hits}</div><div class="rail-times"><span>${clock(0)}</span><span>${clock(len)}</span></div>${isBoard ? `<p class="hint">${x(data.textBasis || "板端 WAV 经 USB 回读，时间以主机收到开始标记为准。")}</p><button class="tiny" data-action="fullAudio">▶ 听完整台架录音 · ${len} 秒</button> ${data.boostUrl ? '<button class="tiny" data-action="boostBoard" aria-pressed="' + boostBoardAudio + '">' + (boostBoardAudio ? '回听增益 +24 dB · 还原' : '原始音量 · 增强回听 +24 dB') + '</button>' : ''}` : `<p class="hint">${active.length ? "绿色区间为已记录活动或睡眠。" : ""}点时间刻度可定位到对应原声。</p>`}</section>`;
+    return `<section class="overview"><div class="rowhead"><div><p class="overline">${isBoard ? "双麦实录" : "原声时间轴"}</p><h2>${x(data.title)}</h2></div><span class="chip">${items.length} 段</span></div><div class="rail">${bars}${hits}${items.length?`<input type="range" min="0" max="${len}" step="any" id="cueSeek" aria-label="按时间定位原话" value="${seg(focusId)?.start??0}" aria-valuetext="${clock(seg(focusId)?.start??0)}">`:""}</div><div class="rail-times"><span>${clock(0)}</span><span>${clock(len)}</span></div>${isBoard ? `<p class="hint">${x(data.textBasis || "板端 WAV 经 USB 回读，时间以主机收到开始标记为准。")}</p><button class="tiny" data-action="fullAudio">▶ 听完整台架录音 · ${len} 秒</button> ${data.boostUrl ? '<button class="tiny" data-action="boostBoard" aria-pressed="' + boostBoardAudio + '">' + (boostBoardAudio ? '回听增益 +24 dB · 还原' : '原始音量 · 增强回听 +24 dB') + '</button>' : ''}` : `<p class="hint">${active.length ? "绿色区间为已记录活动或睡眠。" : ""}点时间刻度可定位到对应原声。</p>`}</section>`;
   }
   function timeline() {
     const rows = listRows();
@@ -425,12 +471,49 @@ function cumulative(){
     return `<section class="paper blind-box"><p class="eyebrow">本轮已评完</p><h2>被你标为「值得回看」的片段</h2><div class="grid3 spaced">${stats}</div><p class="hint">分母为该方法入选数，重合片段的同一票分别计入相应方法。</p><hr>${cumulative()}<hr>${queue.map((b) => `<p><strong>${votes[b.id] ? "✓" : "–"} ${x(seg(b.id).text)}</strong><br><span class="subtle">${b.groups.map((g) => groups[g]).join(" / ")}</span></p>`).join("")}<label class="field">你原本想回看、却漏掉了什么？<textarea id="miss" rows="2" placeholder="可留空">${x(misses[key()] || "")}</textarea></label><div class="actions spaced"><button class="primary" data-action="csv">导出累计评分 CSV</button><button class="tiny" data-action="undoVote">撤回上一票</button></div></section>`;
   }
   function importPage() {
-    return `<section class="paper"><h2>导入一场记录</h2><p class="hint">文件仅在此浏览器页面读取。关闭后，再次选择原文件即可重开；同一记录的收藏和评分保存在本机浏览器。</p><form id="importForm" class="formgrid"><label class="field">记录名称<input name="title" placeholder="例如：下午的设计评审"></label><label class="field">录音开始时间（上海时间）<input type="datetime-local" name="start" step="1" required></label><label class="field">原声音频<input name="audio" type="file" accept="audio/*,.wav,.m4a,.mp3,.webm,.ogg,.opus" required></label><label class="field">字幕（可选）<input name="subtitles" type="file" accept=".vtt,.srt"></label><label class="field">身体数据（可选）<input name="heart" type="file" accept=".csv,.json,.zip,.xml"><small>逐点心率 CSV、WHOOP 导出、Apple 健康 export.xml。</small></label><label class="field">睡眠、步行或运动区间（可选）<input name="intervals" type="file" accept=".csv,.json"></label><div class="full"><label><input name="self" type="checkbox"> 我已核对，整场字幕均为我本人的话</label></div><div class="actions full"><button class="primary" type="submit">读取并打开记录</button><button class="tiny" type="button" data-action="format">格式示例</button></div><div class="full hint" id="importMsg" role="status"></div></form></section>${window.MemoryExample ? "" : '<section class="paper spaced"><h2>本机资料库与采集</h2><p class="hint">历史资料库包括字幕校订、电脑录音、蓝牙心率与 USB 串口采集入口。长期保存请在 tools/local-library 中运行 start.cmd。</p><a class="studyLink" href="tools/local-library/app/index.html">打开会议回顾工具 →</a></section>'}`;
+    return `<section class="paper"><h2>选录音，填开始时间</h2><p class="hint">选录音即可试听，填开始时间可对齐数据。加 SRT 或 VTT 可搜原话、核对待办。录音和字幕只在本机读取，刷新后需要重选。收藏与评分留在浏览器。</p>
+    <div class="trial-strip"><strong>先试合成样例</strong><button type="button" data-trial="timeline">搜原话</button><button type="button" data-trial="today">看心率时段</button><button type="button" data-trial="pressure">听压力高点</button></div><form id="importForm" class="formgrid"><label class="field">录音开始时间（上海时间）<input type="datetime-local" name="start" step="0.001" required></label><label class="field">原声音频<input name="audio" type="file" accept="audio/*,.wav,.m4a,.mp3,.webm,.ogg,.opus" required></label><label class="field">记录名称（可选）<input name="title" placeholder="默认使用录音文件名"></label><label class="field">字幕（可选）<input name="subtitles" type="file" accept=".vtt,.srt"></label><label class="field">心率或活动数据（可选）<input name="heart" type="file" accept=".csv,.json,.zip,.xml"><small>逐点 BPM CSV 或 Apple 健康 export.xml。WHOOP 活动均值只标活动区间。</small></label><label class="field">睡眠、步行或运动区间（可选）<input name="intervals" type="file" accept=".csv,.json"></label><div class="full"><label><input name="self" type="checkbox"> 我已核对，整场字幕均为我本人的话</label></div><div class="actions full"><button class="primary" type="submit">读取并打开记录</button><button class="tiny" type="button" data-action="format">格式示例</button></div><div class="full hint" id="importMsg" role="status"></div></form></section>${window.MemoryExample ? "" : '<section class="paper spaced"><h2>本机资料库与采集</h2><p class="hint">历史资料库包括字幕校订、电脑录音、蓝牙心率与 USB 串口采集入口。长期保存请在 tools/local-library 中运行 start.cmd。</p><a class="studyLink" href="tools/local-library/app/index.html">打开会议回顾工具 →</a></section>'}`;
   }
   function attachImportOptions() {
     const form = $("#importForm");
     const target = form.querySelector(".full");
-    target.insertAdjacentHTML("beforebegin", '<label class="field">设备压力评分（可选）<input name="pressure" type="file" accept=".csv"><small>带时区的时间和设备评分，例如 timestamp,stress。</small></label><label class="field">压力表的满分<select name="stressScale"><option value="3">3 分</option><option value="100">100 分</option></select></label>');
+    form.insertAdjacentHTML("beforebegin", '<details class="batch-take"><summary>从真机自测导入</summary><p>一起选择本次下载的录音、检查报告 JSON 和心率 CSV（可选）。先自动填入时间和文件，确认后再打开。</p><input type="file" aria-label="选择自测文件" id="takeFiles" multiple accept="audio/*,.webm,.m4a,.wav,.ogg,.mp3,.csv,.json"><p id="batchNote" role="status"></p></details>');
+    const own=form.elements.audio;
+    const sendButton=form.querySelector('[type="submit"]');
+    const currentSelection=()=>page==="import" && form.isConnected && !sendButton.disabled;
+    const audition=document.createElement("audio");
+    audition.hidden=true; audition.controls=true; audition.preload="metadata";
+    audition.setAttribute("aria-label","试听所选录音");
+    own.closest(".field").append(audition);
+    own.onchange=()=>{
+      if(audition.src)URL.revokeObjectURL(audition.src);
+      const file=own.files[0];audition.hidden=!file;
+      if(file)audition.src=URL.createObjectURL(file);else audition.removeAttribute("src");
+    };
+    target.insertAdjacentHTML("beforebegin", '<label class="field">设备压力评分（可选）<input name="pressure" type="file" accept=".csv"><small>单独的 timestamp,stress 表。区间值加 precision_seconds 列并填持续秒数，时间为区间起点。</small></label><label class="field">压力表的满分<select name="stressScale"><option value="3">3 分</option><option value="100">100 分</option></select></label>');
+    $("#takeFiles").onchange=async e=>{
+      const note=$("#batchNote");
+      note.textContent="正在核对文件名和开始时间…";
+      try {
+        const prepared=await review.readCapture([...e.target.files]);
+        if(!currentSelection())return;
+        const v=form.elements;
+        const fill=(input,file)=>{
+          const transfer=new DataTransfer();
+          if(file)transfer.items.add(file);
+          input.files=transfer.files;
+          input.dispatchEvent(new Event("change"));
+        };
+        for(const input of [v.pressure,v.intervals,v.subtitles])fill(input,null);
+        fill(v.audio,prepared.audio);
+        fill(v.heart,prepared.csv);
+        v.start.value=prepared.localTime;
+        v.title.value=prepared.title;
+        v.self.checked=false;
+        note.textContent="已填入上海时间 "+prepared.localTime.replace("T"," ")+"。"+prepared.message;
+        $("#importMsg").textContent="";
+      }catch(err){note.textContent=err.message || "请分别选择录音和心率表。";}
+    };
     target.insertAdjacentHTML("beforebegin", '<div id="localASR" class="full hint"></div>');
     const asr = form.querySelector("#localASR");
     asr.textContent = "已有字幕可以直接导入。要从原声自动生成中文字幕，请在工程目录运行 python start_local.py，然后在本机页面导入音频。";
@@ -466,15 +549,18 @@ function cumulative(){
     const next=available.find(item=>item.id===id);
     if(!next)return;
     changeData(next);
-    if(!next.pressure || segmentId) {
+    if(segmentId || !next.pressure && !active.samples.length) {
       openDay("text",next,segmentId);
       return;
     }
-    go("pressure");
+    go(active.route);
     window.scrollTo(0,0);
     $("#heading").focus({preventScroll:true});
   }
   function render() {
+    const preview = document.querySelector("#importForm audio");
+    if(preview?.src){preview.pause();URL.revokeObjectURL(preview.src);}
+    document.querySelector(".channels audio")?.pause();
     document.body.dataset.page = page;
     const oldLife=document.getElementById("lifeMount");
     if(oldLife)window.MemoryLife?.unmount?.(oldLife);
@@ -498,9 +584,9 @@ function cumulative(){
           `<option value="${available.indexOf(a)}" ${(dateScope ? !!a.synthetic===!!data.synthetic : a===data) ? "selected" : ""}>${dateScope ? (a.synthetic ? "合成演示 · 全部录音" : "本机资料 · 全部录音") : x(a.title)}</option>`,
       )
       .join("");
-    const origin=data.synthetic
+    const origin=page==="import" ? "本机读取" : data.synthetic
       ? (data.pressure?.synthetic===false && page!=="day" ? "合成录音 · 导入压力" : "全合成演示")
-      : page==="day" ? "本机资料" : data.kind==="board" ? "ESP32 物理实录" : "本机真实记录";
+      : page==="day" ? "本机资料" : data.kind==="board" ? "ESP32 物理实录" : "本机导入";
     const sourceChip=$("#sourceChip");
     sourceChip.textContent=origin;
     sourceChip.dataset.origin=data.synthetic?"demo":"local";
@@ -511,19 +597,20 @@ function cumulative(){
     const possibleDays=E.days(data);
     $("#dateTag").innerHTML='<time datetime="'+x(day)+'">'+x(prettyDate)+'</time>'+(page!=="day" && possibleDays.length>1
       ? ' <select class="daypick" id="dayPick" aria-label="选择日期">'+possibleDays.map(d=>'<option '+(day===d?'selected':'')+'>'+x(d)+'</option>').join("")+'</select>':"");
-    $("#heading").textContent = page === "pressure" ? data.title : labels[page];
+    $("#heading").textContent = page === "pressure" ? data.title : page === "import" ? "用自己的录音" : labels[page];
+    $("#dateTag").hidden = page==="import";
     $("#subtitle").textContent = {
       pressure:"",
       life:"",
       day:"",
-      today:"心率变化较明显的同期原话",
+      today:data.title,
       timeline:data.title,
       blind:"将同一场的候选片段打乱后回听、打分。",
       import:"",
     }[page];
     const control=$("#dataset");
     const controlLabel=dateScope?"切换资料":"切换录音";
-    control.parentNode.toggleAttribute("hidden",dateScope && options.length===1);
+    control.parentNode.toggleAttribute("hidden",page==="import" || (dateScope && options.length===1));
     document.querySelector('label[for="dataset"]').textContent=controlLabel;
     control.setAttribute("aria-label",controlLabel+"，当前为"+control.options[control.selectedIndex]?.textContent);
     $("#view").innerHTML = {
@@ -566,7 +653,9 @@ function cumulative(){
       }});
     }
     if (page === "import") attachImportOptions();
-    if (data.warnings?.length && page !== "import") {
+    if (["pressure","today","timeline"].includes(page)) {
+      $("#view").insertAdjacentHTML("afterbegin", channelBar());
+    } else if (data.warnings?.length && page !== "import") {
       const warn = document.createElement("p");
       warn.className = "alert";
       warn.textContent = data.warnings.join(" ");
@@ -692,7 +781,7 @@ function cumulative(){
     ctx.fillStyle = "#ffffff";
     ctx.font = '600 23px "Microsoft YaHei", sans-serif';
     ctx.fillText("诚实的身体  /  原句摘录卡", 48, 45);
-    ctx.fillText(data.synthetic ? "合成示例" : "本机真实记录", 793, 45);
+    ctx.fillText(data.synthetic ? "合成示例" : "本机导入", 793, 45);
     ctx.fillStyle = "#3e6557";
     ctx.font = '21px "Microsoft YaHei", sans-serif';
     ctx.fillText(day + "  " + clock(s.start) + "  ·  上海时间", 50, 119);
@@ -757,6 +846,8 @@ function cumulative(){
     );
   }
   document.addEventListener("click", (e) => {
+    // Some mobile browsers send input and click without change on a track tap.
+    if(e.target.id==="cueSeek"){jumpToCue(nearestCue(Number(e.target.value)));return;}
     const b = e.target.closest("button");
     if (!b) return;
     if (b.hasAttribute("data-library-open")) {
@@ -769,6 +860,20 @@ function cumulative(){
     }
     if (b.hasAttribute("data-close")) {
       dlg.close();
+      return;
+    }
+    if (b.dataset.trial) {
+      changeData(window.MemoryBriefSample);
+      go(b.dataset.trial);
+      window.scrollTo(0,0);
+      $("#heading").focus({preventScroll:true});
+      return;
+    }
+    if (b.dataset.read) { openDay("text",data,b.dataset.read); return; }
+    if (b.dataset.hearAt !== undefined) {
+      const offset = Number(b.dataset.hearAt);
+      const first = daily()[0];
+      if (first && Number.isFinite(offset)) play(first.id, {start:offset,end:Math.min(data.duration,offset+15)});
       return;
     }
     if (b.dataset.go) {
@@ -790,14 +895,6 @@ function cumulative(){
     if (b.dataset.filter !== undefined) {
       halt();
       filter = b.dataset.filter;
-      render();
-      return;
-    }
-    if (b.dataset.jump) {
-      halt();
-      filter = "";
-      search = "";
-      focusId = b.dataset.jump;
       render();
       return;
     }
@@ -883,7 +980,35 @@ function cumulative(){
       } else window.open("examples/assistant.html", "_blank", "noopener");
     }
   });
+  function jumpToCue(s) {
+    if(!s)return;
+    halt();
+    filter=search="";
+    focusId=s.id;
+    render();
+    $("#cueSeek")?.focus({preventScroll:true});
+  }
+  document.addEventListener("keydown",e=>{
+    if(e.target.id!=="cueSeek")return;
+    const items=daily().sort((a,b)=>a.start-b.start);
+    const i=items.findIndex(s=>s.id===focusId);
+    const key={ArrowLeft:i-1,ArrowDown:i-1,ArrowRight:i+1,ArrowUp:i+1,Home:0,End:items.length-1}[e.key];
+    if(!Number.isInteger(key))return;
+    e.preventDefault();
+    jumpToCue(items[Math.max(0,Math.min(items.length-1,key))]);
+  });
+  function nearestCue(value) {
+    return daily().reduce((best,s)=>!best || Math.abs(s.start-value)<Math.abs(best.start-value)?s:best,null);
+  }
   document.addEventListener("input", (e) => {
+    if(e.target.id==="cueSeek"){
+      const s=nearestCue(Number(e.target.value));
+      if(s) {
+        e.target.setAttribute("aria-valuetext",clock(s.start));
+        const ticks=document.querySelectorAll(".rail .tick");
+        daily().forEach((item,i)=>ticks[i]?.classList.toggle("active",item.id===s.id));
+      }
+    }
     if (e.target.id === "search") {
       const pos = e.target.selectionStart;
       search = e.target.value;
@@ -901,6 +1026,7 @@ function cumulative(){
     }
   });
   document.addEventListener("change", (e) => {
+    if(e.target.id==="cueSeek"){jumpToCue(nearestCue(Number(e.target.value)));return;}
     if (e.target.id === "dataset") {
       changeData(available[Number(e.target.value)]);
       const nextView = page === "import" || (page === "blind" && !result.blind.length) || (data.kind === "board" && !["pressure","day"].includes(page)) ? "timeline" : page;
@@ -932,6 +1058,7 @@ function cumulative(){
       return;
     }
     if (f.id !== "importForm") return;
+    f.querySelector("audio")?.pause();
     const msg = $("#importMsg"),
       btn = f.querySelector('[type="submit"]');
     btn.disabled = true;
@@ -964,11 +1091,18 @@ function cumulative(){
           throw error;
         }
       }
+      if(!f.isConnected) {
+        if(next.audioUrl?.startsWith("blob:")) URL.revokeObjectURL(next.audioUrl);
+        return;
+      }
       const prior = available.findIndex((s) => s.id === next.id);
+      if (prior >= 0 && available[prior].audioUrl?.startsWith("blob:")) URL.revokeObjectURL(available[prior].audioUrl);
       if (prior >= 0) available[prior] = next;
       else available.push(next);
       changeData(next);
-      go(next.pressure ? "pressure" : next.segments.some(s=>!s.untranscribed) ? "day" : "timeline");
+      go(active.route);
+      window.scrollTo(0,0);
+      $("#heading").focus({preventScroll:true});
       toast("已导入这场记录。");
     } catch (error) {
       msg.textContent = error.message || "文件读取失败。";
@@ -1002,6 +1136,22 @@ function cumulative(){
         e.clientY > r.bottom
       )
         dlg.close();
+    }
+  });
+  // The single-file preview embeds this workspace in a local frame.
+  // Only accept fixed navigation events from its direct parent. No files cross it.
+  if(parent!==window) window.addEventListener("message",e=>{
+    if(e.source!==parent)return;
+    if(e.data==="honest-body:pause"){
+      halt();
+      document.querySelectorAll("audio").forEach(a=>a.pause());
+      window.MemoryBriefView?.pause?.();
+      window.MemoryPressureView?.pause?.();
+      window.MemoryDay?.pause?.($("#dayMount"));
+    } else if(e.data==="honest-body:#import" || e.data==="honest-body:#life"){
+      const target=e.data.split("#")[1];
+      if(page!==target)go(target);
+      window.scrollTo(0,0);
     }
   });
   setupNavigation();
@@ -1043,7 +1193,7 @@ function cumulative(){
   }
   recalc();
   go(
-    location.hash.slice(1) || (data.synthetic ? "life" : "pressure"),
+    document.body.dataset.entry || location.hash.slice(1) || (data.synthetic ? "life" : "pressure"),
     false,
   );
 })();
