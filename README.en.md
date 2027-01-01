@@ -1,6 +1,6 @@
 # Honest Body · 诚实的身体
 
-**[▶ Try the live demo](https://redmoonsfather-lang.github.io/honest-body/?lang=en)　·　[中文演示](https://redmoonsfather-lang.github.io/honest-body/?lang=zh)　·　[中文说明](README.md)**
+**[▶ Try the live demo](https://redmoonsfather-lang.github.io/honest-body/?lang=en)　·　[Download offline ZIP](https://github.com/redmoonsfather-lang/honest-body/releases/latest/download/honest-body.zip)　·　[中文演示](https://redmoonsfather-lang.github.io/honest-body/?lang=zh)　·　[中文说明](README.md)**
 
 **Who promised a Friday retest?** Tap peak 3 or search for “Friday” to hear the sentence from the start at 33.43 seconds. No wearable, account or upload is required for this 46-second synthetic demo.
 
@@ -8,7 +8,7 @@
 
 ## Try your files
 
-[Import in the Chinese workspace](https://redmoonsfather-lang.github.io/honest-body/studio.html#import) · [Synthetic sample ZIP](docs/media/sample-kit.zip) · [Published releases](https://github.com/redmoonsfather-lang/honest-body/releases)
+[Import in the Chinese workspace](https://redmoonsfather-lang.github.io/honest-body/studio.html#import) · [Synthetic sample ZIP](https://redmoonsfather-lang.github.io/honest-body/media/sample-kit.zip) · [Published releases](https://github.com/redmoonsfather-lang/honest-body/releases)
 
 | Your data | What you can do |
 | --- | --- |
@@ -16,7 +16,9 @@
 | Timestamped heart rate | Plot BPM and review intervals of sustained elevation. With captions, inspect a suggested sentence and its neighbors. |
 | Independent stress scores | Replay audio near a reading. A declared measurement window can overlap multiple sentences. |
 
-The links above open the deployed version. To try this checkout, open `docs/index.html` or `docs/studio.html` locally. To import the example, unzip the kit, choose `meeting-en.mp3` and `meeting-en.srt` and set **December 5, 2026, 15:10:00 Shanghai time**. Try `heart.csv` or the independent `stress.csv`. The speech, captions and both signals are synthetic. Timing cannot identify a cause.
+**Already have a recording?** Unzip the offline bundle, open `honest-body.html` and choose **Use my audio**. The companion `honest-body-check.html` is optional, for recording new audio alongside Bluetooth heart rate.
+
+To import the example, unzip the sample kit, choose `meeting-en.mp3` and `meeting-en.srt` and set **December 5, 2026, 15:10:00 Shanghai time**. Try `heart.csv` or the independent `stress.csv`. The speech, captions and both signals are synthetic. Timing cannot identify a cause.
 
 ## Follow a quote back to the recording
 

@@ -1,6 +1,6 @@
 # 诚实的身体 · Honest Body
 
-**[▶ 在线体验](https://redmoonsfather-lang.github.io/honest-body/?lang=zh)　·　[▶ Try it in English](https://redmoonsfather-lang.github.io/honest-body/?lang=en)　·　[English README](README.en.md)**
+**[▶ 在线体验](https://redmoonsfather-lang.github.io/honest-body/?lang=zh)　·　[下载离线包](https://github.com/redmoonsfather-lang/honest-body/releases/latest/download/honest-body.zip)　·　[▶ Try it in English](https://redmoonsfather-lang.github.io/honest-body/?lang=en)　·　[English README](README.en.md)**
 
 **谁答应了周五复测？** 点第 3 个高点，从第 33.43 秒听到那句承诺。没有手表也可以搜「周五」，听前后文，把原话留作待办依据。
 
@@ -10,7 +10,7 @@
 
 ## 用自己的录音试一次
 
-[打开中文工作台](https://redmoonsfather-lang.github.io/honest-body/studio.html#import) · [合成导入样例 ZIP](docs/media/sample-kit.zip) · [导入与对时说明](docs/回听与导入.md)
+[打开中文工作台](https://redmoonsfather-lang.github.io/honest-body/studio.html#import) · [下载合成导入样例](https://redmoonsfather-lang.github.io/honest-body/media/sample-kit.zip) · [导入与对时说明](docs/回听与导入.md)
 
 | 你手里的文件 | 能做什么 |
 | --- | --- |
@@ -18,7 +18,9 @@
 | 另有逐点心率 | 画出 BPM 曲线。数据足够连续时找出上扬时段，有字幕就从重叠的原话中选句。 |
 | 另有独立压力 CSV | 按读数定位。明确为区间的值会列出同期多句话。没有字幕可直接回听附近录音。 |
 
-下载仓库后，双击 `docs/index.html` 试双语回听，或打开 `docs/studio.html` 使用中文工作台。在线链接指向当前公开版本，工作分支上的功能以本地文件为准。首次导入可选样例包中的 `meeting-zh.mp3` 和 `meeting-zh.srt`，开始时间填 **2026-12-05 15:10:00（上海）**。加 `heart.csv` 试心率时段，加 `stress.csv` 试压力高点，两份文件独立合成。
+**已有录音就能用。** 解压离线包，双击 `honest-body.html`，点「用自己的录音」。只有想新录一段并同步接收蓝牙心率时，才需要打开 `honest-body-check.html`。使用源码的读者可直接打开 `docs/index.html` 或 `docs/studio.html`。
+
+首次导入可选样例包中的 `meeting-zh.mp3` 和 `meeting-zh.srt`，开始时间填 **2026-12-05 15:10:00（上海）**。加 `heart.csv` 试心率时段，加 `stress.csv` 试压力高点，两份文件独立合成。
 
 **心率和压力分开读。** 可以从 Apple 健康 `export.xml` 导入有时间戳的心率和运动记录，或使用标准蓝牙心率广播采集的 CSV。兼容 WHOOP 导出中的活动均值仅作区间背景。[WHOOP 的接口说明](https://developer.whoop.com/docs/developing/support/)区分了蓝牙广播和 API 能取得的数据。这里不把心率转换成压力分数，也不根据读数推断情绪或因果。
 
